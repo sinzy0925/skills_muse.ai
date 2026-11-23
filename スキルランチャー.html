@@ -366,7 +366,8 @@
         { id:"tax",     name:"税金チェック",     note:"住民税非課税シミュレーターの結果を確認", color:"#5B8C2A", icon:'<circle cx="7" cy="7" r="2.6"/><circle cx="17" cy="17" r="2.6"/><path d="M18.5 5 5.5 19"/>' },
         { id:"manage",  name:"スキル管理",       note:"GitHubのスキル一式を最新に更新", color:"#546E7A", icon:'<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>' },
         { id:"create",  name:"スペース作成",     note:"再現手順書をもとにアプリ型スペースを作る", color:"#A16207", icon:'<path d="M4.5 19a9 9 0 1 1 15 0"/><path d="m12 14 4.2-4.2"/><circle cx="12" cy="14" r="1.4"/>' },
-        { id:"import",  name:"ファイル取り込み", note:"ドライブの受け取りフォルダからClaudeの保管へ", color:"#0E7490", icon:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M12 3v7"/><path d="m9 7 3 3 3-3"/>' }
+        { id:"import",  name:"ファイル取り込み", note:"ドライブの受け取りフォルダからClaudeの保管へ", color:"#0E7490", icon:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M12 3v7"/><path d="m9 7 3 3 3-3"/>' },
+        { id:"memo",    name:"メモ保存",         note:"URLを要約付きでスペースに溜める", color:"#0F766E", icon:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>' }
       ];
 
       var SKILLS = [
@@ -1059,6 +1060,32 @@
           needs:[
             "特になし（アプリ作成のときに自動で効きます）"
           ]
+        },
+        {
+          cat:"memo", no:"26",
+          name:"muse_readlater_memo",
+          desc:"チャットで送ったURLを、Museが読んで要約し、「あとで見るメモ」スペースにタイトル・要約・タグ付きで登録するスキル",
+          start:"チャットで<b>URLを送って</b>「あとで見るメモに入れて」と送る",
+          detail:[
+            { h:"使い方（3ステップ）", items:[
+              "チャットで、登録したいURLを送る。",
+              "Museがリンク先を読んで、タイトル・要約・タグを作る。",
+              "「あとで見るメモ」スペースにカードとして登録され、結果が報告される。"
+            ]},
+            { h:"実行すると起きること", items:[
+              "Instagramのリンクは、投稿とキャプションを読んで要約します。一般のWebページは本文を読みます。",
+              "スペースに直接URLだけ登録したカードは、要約が空のままです。チャットで「要約して」と言えば、このスキルで後から埋められます（スペース自体に自動要約の機能はありません）。",
+              "同じURLが既にあれば、二重登録しません。"
+            ]},
+            { h:"注意点", items:[
+              "読めないリンク（非公開・ログイン必須など）は、タイトルとURLだけで登録し、要約が作れなかったことを報告します。内容を推測で書くことはしません。",
+              "このスキルは登録専用で、SNSへの投稿や送信はしません。"
+            ]}
+          ],
+          needs:[
+            "登録したい<b>URL</b>",
+            "「あとで見るメモ」スペース（先に作っておく）"
+          ]
         }
       ];
 
@@ -1081,6 +1108,7 @@
         "muse_skills_space_update": "以下のスキルを実行して\nmuse_skills_space_update",
         "muse_install_app": "muse_install_app を実行して（GitHubのZIPから一式をインストールしたい）",
         "muse_drive_inbox_import": "以下のスキルを実行して\nmuse_drive_inbox_import",
+        "muse_readlater_memo": "[ここにURLを貼り付け]\n上記URLを「あとで見るメモ」に登録して。以下のスキルを実行して\nmuse_readlater_memo",
         "トークンメーターを作る": "トークンメーターを作ってください。再現手順書は GitHub の skills_muse.ai リポジトリにある「トークンメーター.md」です。ZIP（https://github.com/sinzy0925/skills_muse.ai/archive/refs/heads/main.zip）をダウンロードして展開し、その中のトークンメーター.md の手順どおりに作ってください。",
         "システムメーターを作る": "システムメーターを作ってください。再現手順書は GitHub の skills_muse.ai リポジトリにある「システムメーター.md」です。ZIP（https://github.com/sinzy0925/skills_muse.ai/archive/refs/heads/main.zip）をダウンロードして展開し、その中のシステムメーター.md の手順どおりに作ってください。",
         "タスクメーターを作る": "タスクメーターを作ってください。仕様書は GitHub の skills_muse.ai リポジトリにある「タスクメーター.md」です。ZIP（https://github.com/sinzy0925/skills_muse.ai/archive/refs/heads/main.zip）をダウンロードして展開し、その中のタスクメーター.md の内容に沿って作ってください。",
@@ -1114,6 +1142,7 @@
         "muse_skills_space_update": true,
         "muse_install_app": true,
         "muse_drive_inbox_import": true,
+        "muse_readlater_memo": true,
         "トークンメーターを作る": true,
         "システムメーターを作る": true,
         "タスクメーターを作る": true,

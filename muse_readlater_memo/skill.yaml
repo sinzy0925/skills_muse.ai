@@ -1,0 +1,5 @@
+name: "muse_readlater_memo"
+title: "あとで見るメモ登録"
+description: "Register a URL the user sends in chat into the read-later memo Space (あとで見るメモ): read the linked content, write a title, a short summary with key points, and tags, then add the card through the Space's addmemo action. Also fills in summaries for cards the user added directly in the Space without one, using listmemos and updatememo."
+category: "Work and knowledge"
+include_in_prompt: false
