@@ -2,7 +2,7 @@
 
 ## What this skill does
 
-Build the weekly announcement post for the AIアウトプット雑談会 (held every Saturday at 8:00), date it to the Saturday of the week it is created, and — after the user approves the text — post the same announcement text to two places in SHIFT AI オンラインコミュニティ: the Discord thread 『AIアウトプット雑談会』 and 『宣伝フリースペース』 (added by the user on 2026-11-19; from then on, always both places). The announcement's wording is written fresh each time, using the example text in [references/example-announcement.md](references/example-announcement.md) as the reference for structure, tone and content. The only fixed text is the Zoom participation block (see below), which is reproduced exactly and never changed.
+Build the weekly announcement post for the AIアウトプット雑談会 (held every Saturday at 8:00), date it to the Saturday of the week it is created, and — after the user approves the text — post the same announcement text to two places in SHIFT AI オンラインコミュニティ: the Discord thread 『AIアウトプット雑談会』 and 『宣伝フリースペース』 (added by the user on 2026-11-19; from then on, always both places). The announcement's wording is written fresh each time, using the example text in [references/example-announcement.md](references/example-announcement.md) as the reference for structure, tone and content. The only fixed part is the Zoom participation block (see below): its form never changes, and its URL and passcode — which are NOT stored in this skill — are copied in exactly from the operator's own records.
 
 Typical instruction from the user:
 
@@ -26,18 +26,18 @@ Post the same announcement text to both places:
 - Second destination: 『宣伝フリースペース』 in the same server (added 2026-11-19 at the user's instruction; its URL is likewise not written in this skill — find it in Discord at posting time, or look it up in Muse's own memory).
 - Posting is done via Muse's built-in browser, with the user already signed in to Discord as themselves (display name タロ.AI). The login is done by the human in advance; never ask for the password or any code in chat. No webhook or bot: the user is not a server admin, so posting as themselves in the browser is the route.
 
-## Fixed content — never change [絶対に変更禁止]
+## Fixed content — the participation block
 
-The participation block below must appear in every announcement **exactly as written** — the URL, the meeting ID and the passcode, character for character, including the brackets. Never retype it from memory in a way that could alter a digit; copy it from this skill or from the reference file.
+Every announcement carries the participation block in the form below. The **Zoom URL and the passcode are not stored in this skill** (removed on 2026-11-30 at the user's instruction, because this skill is published on GitHub). At draft time, copy them **exactly** — character for character, never retyped in a way that could alter a digit — from the operator's own records outside this skill (for the author, Muse's memory). The meeting ID below stays in the skill.
 
 ```
 参加はこちらから😄
-【（Zoom URLは削除済み）】 　
+【Zoom URL — not stored in this skill; copy from the operator's own records】 　
 ID: 849 3335 2139 　
-パスコード: （削除済み）
+パスコード: （not stored in this skill; copy from the operator's own records）
 ```
 
-This block is the **only** fixed text in the announcement. Everything else — the opening, the seasonal greeting and the 【AIアウトプット雑談会とは？】 introduction — is rewritten each time (see Step 2).
+This block is the **only** fixed part of the announcement. Everything else — the opening, the seasonal greeting and the 【AIアウトプット雑談会とは？】 introduction — is rewritten each time (see Step 2).
 
 ## Step 1: Determine the date [重要]
 
@@ -51,14 +51,14 @@ Write the date into the announcement in the form 「M月D日（土）」 (for ex
 
 ## Step 2: Draft the announcement
 
-Write the announcement **fresh each time**, using [references/example-announcement.md](references/example-announcement.md) as the reference for structure, tone and content — not as text to copy. The only part reproduced exactly is the fixed Zoom block above.
+Write the announcement **fresh each time**, using [references/example-announcement.md](references/example-announcement.md) as the reference for structure, tone and content — not as text to copy. The only fixed part is the participation block above, with the URL and passcode copied in exactly from the operator's own records.
 
 The draft must include:
 
 1. The event name 「AIアウトプット雑談会」 and an opening hook in the example's cheerful style.
 2. The date from Step 1, in the form 「M月D日（土）朝8時から開催です」.
 3. A **short** seasonal greeting, newly written by you each time to fit the month and season: about 3 lines, in the example's shape (a seasonal line, a line about AI moving fast, and an invitation to chat over coffee). Keep it brief.
-4. The fixed participation block, verbatim.
+4. The participation block, in its fixed form, with the Zoom URL and passcode copied in exactly from the operator's own records (they are not stored in this skill).
 5. A short introduction of what the gathering is, headed 「💖改めてご紹介」, covering the example's points in fresh wording: every Saturday at 8:00; then 「AIを学んでいて、こんなモヤモヤはありませんか？」 followed by these five worries, each as one short quoted line — 「続けたいのにモチベーションが保てない」「AIツールが多すぎて、どれを使えばいいか迷う」「アウトプットしたいけど、何から始めたらいいか分からない」「勉強ばかりしても、すぐに忘れるから、アウトプットして記憶にとどめたい」「最新のツールに興味がある。具体的に聞いてみたい事がある」; then small breakout rooms where you can talk lightly and find hints and new perspectives; any form of output is OK （インスタ、X、YouTube、文章、画像、仕事の工夫）; a welcoming close.
 
 Keep the whole text friendly, in the example's spirit (light emoji use is fine), and about the same length as the example — it must stay well under Discord's 2,000-character limit so it posts as one message. Do not invent facts or claims that are not in the example: no invented session topics, guests, or campaigns.
