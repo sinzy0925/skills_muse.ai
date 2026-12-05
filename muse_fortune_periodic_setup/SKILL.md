@@ -82,7 +82,7 @@ After the OK, create (or update, if adopted) one recurring job that fires daily 
 - Carries the birth information from Step 1-D **in the job body only**, marked as private to that job, with an instruction not to copy it into skill files, shared materials, or saved notes.
 - First reads the SKILL.md of the skill it is about to run and follows it, including its bundled helper: if that helper's self-test does not print `SELFTEST: ALL OK`, that day's reading is not produced and the failure is reported briefly instead. No hand calculation and no guessing.
 - Draws lots (tarot / runes / oracle) only once per question, with no re-draws.
-- Keeps the tone gentle and encouraging （優しく背中を押す）, and never gives definitive judgments on health, law, or money.
+- Keeps the tone straight and direct （ストレート; revised 2026-12-05 at the user's instruction): meanings are stated plainly without softening, every negative point carries a concrete improvement measure and every positive point a concrete realization step, and it never gives definitive judgments on health, law, or money.
 - If images were chosen in Step 1-C: generates exactly one image for that day, in the chosen mood, made by the Muse running the reading.
 - Sends nothing to LINE, and posts nothing to social media without approval.
 - Delivers the reading to the destination chat from Step 1-E, opening with the date, the weekday, and the name of the fortune that ran.

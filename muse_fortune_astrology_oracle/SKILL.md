@@ -7,7 +7,7 @@ Give one integrated fortune reading that combines two methods with fixed roles:
 - **西洋占星術 (Western astrology)** — the foundation: the person's core from their 太陽星座 (sun sign), their emotional, unguarded side from their 月星座 (moon sign, needs the birth time), and how they come across from their 上昇宮 (ascendant, needs the birth time and place) — computed from the birth data with a real ephemeris.
 - **オラクルカード (Oracle cards)** — the answer for right now: three cards drawn by random lot from this skill's original 36-card deck for the person's actual question — 現状 (present), 課題 (challenge), 助言 (advice).
 
-The two are woven into a single reading in a fixed seven-part structure (§ Step 4). The tone is gentle and encouraging; the reading never frightens.
+The two are woven into a single reading in a fixed seven-part structure (§ Step 4). The tone is straight and direct (revised 2026-12-05 at the user's instruction): card and chart meanings are stated plainly, including the harsh ones, without softening or euphemism. The reading then goes one step further — every negative point is paired with a concrete improvement measure (improvement: 「改善策はこうだよ」), and every positive point with a concrete step to actually realize it (realization: 「実現させたいならこうだよ」).
 
 Typical instruction from the user: a birth date (birth time and birthplace if known) and a question or theme, plus words like 「占って」.
 
@@ -23,7 +23,7 @@ Design source: the operator's combined-fortune design (roles fixed as above; hou
 ## Ground rules
 
 - **The chart is computed, never remembered or guessed.** All positions go through the bundled helper `references/astrology_tools.py` (which uses the Swiss Ephemeris via pyswisseph). Its output is used verbatim. Never state a sign from the calendar alone, never "correct" the helper's output from memory, and never invent a position.
-- **Entertainment framing.** A reading is entertainment and a thinking aid. Never give definitive judgments on health, law, or money (investments, loans); if the question touches those, add a line suggesting a professional. Never use frightening phrasing （〜しないと不幸になる, deadlines of doom, curses). When difficult material appears, always pair it with a way forward.
+- **Entertainment framing.** A reading is entertainment and a thinking aid. Never give definitive judgments on health, law, or money (investments, loans); if the question touches those, add a line suggesting a professional. Threatening phrasing （〜しないと不幸になる, deadlines of doom, curses) stays banned — that is superstition, not directness. Difficult material is stated plainly, never softened, and always paired with a concrete improvement measure; favorable material is always paired with a concrete step to realize it.
 - **Privacy.** Birth dates, times and places are personal data: use them only for that reading. Never write them into the skill files, shared materials, or any saved note.
 - **No re-draws.** The oracle draw happens once per question. If the person asks a genuinely new question, that is a new reading with a new draw; the same question is never re-drawn to get a "better" result.
 - **Missing inputs are asked, not guessed.** If a required item is missing, stop and ask for all missing items in one message. Optional items (birth time, birthplace) are simply left out — never invented — and the reading says what was left out.
@@ -63,10 +63,10 @@ Write the reading in this fixed structure, default length 標準 (about 1,000 ch
 3. **今の運気の流れ** — today's Jupiter and Saturn against the natal chart: where expansion is favored this year, what the current lesson is, where care helps
 4. **オラクル3枚** — 現状 / 課題 / 助言， each with the card name, read against the actual question (the card's theme tied to the person's situation — not a list of memorized keywords)
 5. **統合メッセージ** — the heart of this skill: where the astrology view and the oracle view agree, where they differ, and what that means for the question
-6. **行動ヒント** — 1–3 small steps the person can take this week
-7. **締めの一言** — one short, encouraging sentence
+6. **行動ヒント** — go one step further, with 1–3 concrete items: for each negative point in the reading, its improvement measure (what to change or do so it gets better); for each positive point, its realization step (what to do so it actually happens). Generic encouragement does not count as an item.
+7. **締めの一言** — one short, direct sentence
 
-Keep the tone gentle and encouraging throughout. Difficult cards or placements are framed as "where to take care" plus a concrete way forward, never as fate.
+Keep the tone straight and direct throughout. Difficult cards or placements are stated plainly as they are — never as unchangeable fate, because each is followed by its concrete improvement measure.
 
 ## Step 5: Present and adjust
 

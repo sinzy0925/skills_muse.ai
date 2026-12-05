@@ -7,7 +7,7 @@ Give one integrated fortune reading that combines two methods with fixed roles:
 - **数秘術 (Numerology)** — the foundation: the person's life theme from their ライフパス (life path number), their inborn talent from their バースデー (birthday number), and this year's theme from their パーソナルイヤー (personal year number) — all computed from the birth date alone. No name and no birth time are needed (this skill uses birth-date numbers only).
 - **タロット (Tarot)** — the answer for right now: three cards drawn by random lot for the person's actual question — 現状 (present), 課題 (challenge), 助言 (advice).
 
-The two are woven into a single reading in a fixed seven-part structure (§ Step 4). The tone is gentle and encouraging; the reading never frightens.
+The two are woven into a single reading in a fixed seven-part structure (§ Step 4). The tone is straight and direct (revised 2026-12-05 at the user's instruction): card and chart meanings are stated plainly, including the harsh ones, without softening or euphemism. The reading then goes one step further — every negative point is paired with a concrete improvement measure (improvement: 「改善策はこうだよ」), and every positive point with a concrete step to actually realize it (realization: 「実現させたいならこうだよ」).
 
 Typical instruction from the user: a birth date and a question or theme, plus words like 「占って」.
 
@@ -23,7 +23,7 @@ Design source: the operator's combined-fortune design (roles fixed as above; nam
 ## Ground rules
 
 - **The numbers are computed, never remembered or guessed.** All numerology arithmetic goes through the bundled helper `references/numerology_tools.py`. Its output is used verbatim. Never compute a number by hand in the reading, never "correct" the helper's output from memory, and never invent a number.
-- **Entertainment framing.** A reading is entertainment and a thinking aid. Never give definitive judgments on health, law, or money (investments, loans); if the question touches those, add a line suggesting a professional. Never use frightening phrasing （〜しないと不幸になる, deadlines of doom, curses). When difficult material appears, always pair it with a way forward.
+- **Entertainment framing.** A reading is entertainment and a thinking aid. Never give definitive judgments on health, law, or money (investments, loans); if the question touches those, add a line suggesting a professional. Threatening phrasing （〜しないと不幸になる, deadlines of doom, curses) stays banned — that is superstition, not directness. Difficult material is stated plainly, never softened, and always paired with a concrete improvement measure; favorable material is always paired with a concrete step to realize it.
 - **Privacy.** Birth dates are personal data: use them only for that reading. Never write them into the skill files, shared materials, or any saved note.
 - **No re-draws.** The tarot draw happens once per question. If the person asks a genuinely new question, that is a new reading with a new draw; the same question is never re-drawn to get a "better" result.
 - **Missing inputs are asked, not guessed.** If a required item is missing, stop and ask for all missing items in one message.
@@ -63,10 +63,10 @@ Write the reading in this fixed structure, default length 標準 (about 1,000 ch
 3. **今の運気の流れ** — the personal year: what kind of year this is in the 9-year cycle, where the wind is favorable, where care helps
 4. **タロット3枚** — 現状 / 課題 / 助言， each with the card name and orientation, read against the actual question (general card meanings tied to the person's situation — not a list of memorized keywords)
 5. **統合メッセージ** — the heart of this skill: where the numerology view and the tarot view agree, where they differ, and what that means for the question
-6. **行動ヒント** — 1–3 small steps the person can take this week
-7. **締めの一言** — one short, encouraging sentence
+6. **行動ヒント** — go one step further, with 1–3 concrete items: for each negative point in the reading, its improvement measure (what to change or do so it gets better); for each positive point, its realization step (what to do so it actually happens). Generic encouragement does not count as an item.
+7. **締めの一言** — one short, direct sentence
 
-Keep the tone gentle and encouraging throughout. Difficult cards or numbers are framed as "where to take care" plus a concrete way forward, never as fate.
+Keep the tone straight and direct throughout. Difficult cards or numbers are stated plainly as they are — never as unchangeable fate, because each is followed by its concrete improvement measure.
 
 ## Step 5: Present and adjust
 

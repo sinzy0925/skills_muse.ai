@@ -7,7 +7,7 @@ Give one short **daily** fortune reading that combines two calculation-based met
 - **四柱推命 (Four Pillars)** — the day-level flow: the person's natal chart （日主 day master and five-element balance) set against the target day's pillars, above all the day pillar.
 - **九星気学 (Kyusei Kigaku)** — the month/year-level flow: the person's 本命星 and 月命星 set against the current year's star and the current month's board star （月盤中宮）.
 
-The helper pre-computes the element relations （相生・相剋・比和・漏気・制気） between the two systems, and the reading weaves them into a compact five-part daily message (§ Step 3). The tone is gentle and encouraging; the reading never frightens.
+The helper pre-computes the element relations （相生・相剋・比和・漏気・制気） between the two systems, and the reading weaves them into a compact five-part daily message (§ Step 3). The tone is straight and direct (revised 2026-12-05 at the user's instruction): card and chart meanings are stated plainly, including the harsh ones, without softening or euphemism. The reading then goes one step further — every negative point is paired with a concrete improvement measure (improvement: 「改善策はこうだよ」), and every positive point with a concrete step to actually realize it (realization: 「実現させたいならこうだよ」).
 
 Typical instruction from the user: a birth date (once) and words like 「今日の運勢」 — the target day defaults to today.
 
@@ -23,7 +23,7 @@ Design source: the operator's combined-fortune design (daily type; 日盤 and di
 ## Ground rules
 
 - **Everything is computed, never remembered or guessed.** All arithmetic goes through the bundled helper `references/daily_tools.py` (which uses the sxtwl library). Its output — pillars, stars, and the element relations it prints — is used verbatim. Never compute a pillar, a star, or a relation by hand, and never "correct" the helper's output from memory.
-- **Entertainment framing.** A reading is entertainment and a thinking aid. Never give definitive judgments on health, law, or money (investments, loans); if a worry the person mentions touches those, add a line suggesting a professional. Never use frightening phrasing （〜しないと不幸になる, deadlines of doom, curses). When difficult material appears, always pair it with a way forward.
+- **Entertainment framing.** A reading is entertainment and a thinking aid. Never give definitive judgments on health, law, or money (investments, loans); if a worry the person mentions touches those, add a line suggesting a professional. Threatening phrasing （〜しないと不幸になる, deadlines of doom, curses) stays banned — that is superstition, not directness. Difficult material is stated plainly, never softened, and always paired with a concrete improvement measure; favorable material is always paired with a concrete step to realize it.
 - **Privacy.** Birth dates and times are personal data: use them only for that reading. Never write them into the skill files, shared materials, or any saved note.
 - **Missing inputs are asked, not guessed.** If a required item is missing, stop and ask for all missing items in one message.
 
@@ -53,11 +53,11 @@ Write the reading in this fixed structure, compact by design (about 400–500 ch
 
 1. **今日のデータ** — the date, the day's pillar, and the person's day master / 本命星 with the month's star, in one or two lines
 2. **今日の運気** — the day's flow woven from the printed relations: the day pillar vs the day master (today's main weather), grounded by the month star vs the 本命星 (this month's background)
-3. **ラッキーアクション** — 1–2 small, concrete things that fit today's flow (and the 気になること, if given)
-4. **気をつけること** — exactly one care point, framed as care plus a way through, never as a warning of doom
-5. **締めの一言** — one short, encouraging sentence
+3. **ラッキーアクション** — 1–2 small, concrete things that fit today's flow (and the 気になること, if given). This is the realization step: what to do today so the day's favorable flow actually happens, not a generic feel-good suggestion.
+4. **気をつけること** — exactly one care point, stated plainly as it is (what is hard about today), always with its concrete improvement measure: what to do so it goes better. Never a warning of doom.
+5. **締めの一言** — one short, direct sentence
 
-Keep the tone gentle and encouraging throughout. A 相剋 day is read as "a day to go carefully and keep margins", never as a bad day fated to go wrong.
+Keep the tone straight and direct throughout. A 相剋 day is stated plainly as a hard, draining day — never as a bad day fated to go wrong, because the care point always names what to do about it.
 
 ## Step 4: Present
 

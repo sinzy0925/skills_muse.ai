@@ -7,7 +7,7 @@ Give one integrated fortune reading that combines two methods with fixed roles:
 - **九星気学 (Kyusei Kigaku)** — the foundation: the person's inborn tendencies from their 本命星 (honmeisei, the star of their birth year) and 月命星 (getsumeisei, the star of their birth month), and the broad flow of the current year, all from their birth date alone. No birth time is needed.
 - **ルーン (Runes)** — the answer for right now: three runes drawn by random lot for the person's actual question — 現状 (present), 課題 (challenge), 助言 (advice).
 
-The two are woven into a single reading in a fixed seven-part structure (§ Step 4). The tone is gentle and encouraging; the reading never frightens.
+The two are woven into a single reading in a fixed seven-part structure (§ Step 4). The tone is straight and direct (revised 2026-12-05 at the user's instruction): card and chart meanings are stated plainly, including the harsh ones, without softening or euphemism. The reading then goes one step further — every negative point is paired with a concrete improvement measure (improvement: 「改善策はこうだよ」), and every positive point with a concrete step to actually realize it (realization: 「実現させたいならこうだよ」).
 
 Typical instruction from the user: a birth date and a question or theme, plus words like 「占って」.
 
@@ -23,7 +23,7 @@ Design source: the operator's combined-fortune design (roles fixed as above; 方
 ## Ground rules
 
 - **The stars are computed, never remembered or guessed.** All Kyusei arithmetic goes through the bundled helper `references/kyusei_rune_tools.py` (which uses the sxtwl library for the solar-term boundaries). Its output is used verbatim. Never compute a star by hand, never "correct" the helper's output from memory, and never invent a star.
-- **Entertainment framing.** A reading is entertainment and a thinking aid. Never give definitive judgments on health, law, or money (investments, loans); if the question touches those, add a line suggesting a professional. Never use frightening phrasing （〜しないと不幸になる, deadlines of doom, curses). When difficult material appears, always pair it with a way forward.
+- **Entertainment framing.** A reading is entertainment and a thinking aid. Never give definitive judgments on health, law, or money (investments, loans); if the question touches those, add a line suggesting a professional. Threatening phrasing （〜しないと不幸になる, deadlines of doom, curses) stays banned — that is superstition, not directness. Difficult material is stated plainly, never softened, and always paired with a concrete improvement measure; favorable material is always paired with a concrete step to realize it.
 - **Privacy.** Birth dates are personal data: use them only for that reading. Never write them into the skill files, shared materials, or any saved note.
 - **No re-draws.** The rune draw happens once per question. If the person asks a genuinely new question, that is a new reading with a new draw; the same question is never re-drawn to get a "better" result.
 - **Missing inputs are asked, not guessed.** If a required item is missing, stop and ask for all missing items in one message.
@@ -61,10 +61,10 @@ Write the reading in this fixed structure, default length 標準 (about 1,000 ch
 3. **今の運気の流れ** — the current year's star against the 本命星： where the wind is favorable, where care helps
 4. **ルーン3つ** — 現状 / 課題 / 助言， each with the rune name and orientation, read against the actual question (general rune meanings tied to the person's situation — not a list of memorized keywords)
 5. **統合メッセージ** — the heart of this skill: where the Kyusei view and the rune view agree, where they differ, and what that means for the question
-6. **行動ヒント** — 1–3 small steps the person can take this week
-7. **締めの一言** — one short, encouraging sentence
+6. **行動ヒント** — go one step further, with 1–3 concrete items: for each negative point in the reading, its improvement measure (what to change or do so it gets better); for each positive point, its realization step (what to do so it actually happens). Generic encouragement does not count as an item.
+7. **締めの一言** — one short, direct sentence
 
-Keep the tone gentle and encouraging throughout. Difficult runes or stars are framed as "where to take care" plus a concrete way forward, never as fate.
+Keep the tone straight and direct throughout. Difficult runes or stars are stated plainly as they are — never as unchangeable fate, because each is followed by its concrete improvement measure.
 
 ## Step 5: Present and adjust
 
