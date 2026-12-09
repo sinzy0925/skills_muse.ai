@@ -241,6 +241,18 @@ border: 2px solid var(--danger);
 font-weight: 700;
 }
 .btn-clear.confirm { background: var(--danger); color: #fff;}
+.btn-copyonly {
+background: transparent;
+color: var(--accent-strong);
+border: 2px solid var(--accent);
+font-weight: 700;
+}
+.open-fallback {
+margin-top: 10px;
+font-size: 16px;
+color: var(--ink-soft);
+}
+.open-fallback a { color: var(--accent-strong); font-weight: 700;}
 .copy-status {
 margin-top: 12px;
 font-weight: 700;
@@ -267,8 +279,8 @@ line-height: 1.8;
 <p class="lead">病院・介護・年金・住民税非課税の相談をAIにするとき、「何を伝えればいいか分からない」をなくすためのシートです。分かる範囲で選ぶだけで、チャットに貼れる相談文ができあがります。</p>
 <ol class="steps">
 <li><span class="num">1</span><span><b>分かる分だけ選ぶ</b>全部埋めなくて大丈夫です。「分からない」でも進めます。</span></li>
-<li><span class="num">2</span><span><b>下の文章をコピー</b>入力に合わせて、相談文が自動で組み上がります。</span></li>
-<li><span class="num">3</span><span><b>チャットに貼る</b>AIとのチャットに貼り付けて送信すれば、相談が始まります。</span></li>
+<li><span class="num">2</span><span><b>ボタンを押す</b>相談文がコピーされて、チャットが新しいタブで開きます。</span></li>
+<li><span class="num">3</span><span><b>開いたチャットに貼る</b>貼り付けて送信すれば、相談が始まります。</span></li>
 </ol>
 </header>
 
@@ -517,13 +529,17 @@ line-height: 1.8;
 
 <section class="output-card" aria-label="チャットに貼る文章">
 <h2>チャットに貼る文章</h2>
-<p class="desc">上の入力に合わせて自動で作られます。困りごとを1つ選ぶだけでもコピーできます。足りない部分は「不明」と書かれ、AIがあとから聞いてくれます。</p>
+<p class="desc">上の入力に合わせて自動で作られます。困りごとを1つ選ぶだけでも使えます。足りない部分は「不明」と書かれ、AIがあとから聞いてくれます。「コピーして、チャットを開く」を押すと、文章がコピーされてチャットが新しいタブで開くので、あとは貼り付けるだけです。</p>
 <textarea id="preview" rows="16" readonly aria-label="生成された相談文"></textarea>
 <div class="actions">
-<button type="button" class="btn-copy" id="copyBtn">文章をコピーする</button>
+<button type="button" class="btn-copy" id="copyBtn">コピーして、チャットを開く</button>
 <button type="button" class="btn-clear" id="clearBtn">入力を全部消す</button>
 </div>
+<div class="actions">
+<button type="button" class="btn-copyonly" id="copyOnlyBtn">文章だけコピーする</button>
+</div>
 <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+<p class="open-fallback" id="openFallback" hidden>チャットが自動で開かなかった場合は、こちらから開いて貼り付けてください：<a href="https://muse.ai/" target="_blank" rel="noopener">チャットを開く</a></p>
 <p class="progress-line" id="progressLine"></p>
 </section>
 
@@ -537,6 +553,8 @@ line-height: 1.8;
 var form = document.getElementById('sheet');
 var preview = document.getElementById('preview');
 var copyBtn = document.getElementById('copyBtn');
+var copyOnlyBtn = document.getElementById('copyOnlyBtn');
+var openFallback = document.getElementById('openFallback');
 var clearBtn = document.getElementById('clearBtn');
 var copyStatus = document.getElementById('copyStatus');
 var progressLine = document.getElementById('progressLine');
@@ -641,26 +659,65 @@ build();
 form.addEventListener('change', build);
 build();
 
+function syncCopy(textToCopy) {
+var ta = document.createElement('textarea');
+ta.value = textToCopy;
+ta.setAttribute('readonly', '');
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+ta.setSelectionRange(0, ta.value.length);
+var ok = false;
+try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+document.body.removeChild(ta);
+return ok;
+}
+
+function copyText(textToCopy, done, failed) {
+if (syncCopy(textToCopy)) { done(); return; }
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(textToCopy).then(done, failed);
+} else {
+failed();
+}
+}
+
+function copyFailed() {
+copyStatus.textContent = 'コピーできませんでした。文章の枠内を長押し（または右クリック）してコピーしてください。';
+openFallback.hidden = false;
+}
+
+function openChat() {
+var win = null;
+try { win = window.open('https://muse.ai/', '_blank'); } catch (e) { win = null; }
+if (!win) {
+var a = document.createElement('a');
+a.href = 'https://muse.ai/';
+a.target = '_blank';
+a.rel = 'noopener';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+openFallback.hidden = false;
+}
+}
+
 copyBtn.addEventListener('click', function () {
 var out = build();
-function done() {
+openFallback.hidden = true;
+copyText(out, function () {
+copyStatus.textContent = 'コピーしました。開いたチャットに貼り付けてください。';
+openChat();
+}, copyFailed);
+});
+
+copyOnlyBtn.addEventListener('click', function () {
+var out = build();
+openFallback.hidden = true;
+copyText(out, function () {
 copyStatus.textContent = 'コピーしました。AIとのチャットに貼り付けてください。';
-}
-function fallback() {
-preview.focus();
-preview.select();
-try {
-document.execCommand('copy');
-done();
-} catch (e) {
-copyStatus.textContent = 'コピーできませんでした。文章の枠内を長押し（または右クリック）してコピーしてください。';
-}
-}
-if (navigator.clipboard && navigator.clipboard.writeText) {
-navigator.clipboard.writeText(out).then(done, fallback);
-} else {
-fallback();
-}
+}, copyFailed);
 });
 
 var clearTimer = null;
@@ -675,6 +732,7 @@ document.getElementById('freeText').value = '';
 clearBtn.classList.remove('confirm');
 clearBtn.textContent = '入力を全部消す';
 copyStatus.textContent = '入力を全部消しました。';
+openFallback.hidden = true;
 build();
 if (clearTimer) clearTimeout(clearTimer);
 } else {
