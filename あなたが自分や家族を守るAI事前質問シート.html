@@ -144,6 +144,15 @@ font-weight: 900;
 font-size: 19px;
 }
 .sec-title { font-size: 22px; font-weight: 900; line-height: 1.4;}
+.opt-badge {
+flex: 0 0 auto;
+font-size: 14px;
+font-weight: 700;
+color: var(--accent-strong);
+background: var(--accent-soft);
+border-radius: 999px;
+padding: 3px 12px;
+}
 .sec-hint { color: var(--ink-soft); font-size: 16px; margin: 4px 0 16px 50px;}
 .group-label { font-weight: 700; font-size: 18px; margin: 18px 0 10px;}
 .group-label:first-of-type { margin-top: 4px;}
@@ -386,6 +395,20 @@ line-height: 1.8;
 </div>
 <label class="field-label" for="healthNote">体の状態の補足（あれば）</label>
 <input type="text" id="healthNote" placeholder="例：熱が続いている／リハビリ中" />
+
+<p class="group-label">受けている医療処置（任意・いくつでも）</p>
+<p class="field-note" style="margin: 0 0 10px;">転院先や施設の受け入れが決まることがある項目です。当てはまるものがあれば選んでください。</p>
+<div class="chips" data-group="medical">
+<label class="chip"><input type="checkbox" value="熱が続いている" /><span>熱が続いている</span></label>
+<label class="chip"><input type="checkbox" value="酸素を使っている" /><span>酸素を使っている</span></label>
+<label class="chip"><input type="checkbox" value="点滴をしている" /><span>点滴をしている</span></label>
+<label class="chip"><input type="checkbox" value="胃ろう・経管栄養をしている" /><span>胃ろう・経管栄養</span></label>
+<label class="chip"><input type="checkbox" value="吸引が必要" /><span>吸引が必要</span></label>
+<label class="chip"><input type="checkbox" value="床ずれ（褥瘡）の処置をしている" /><span>床ずれの処置</span></label>
+<label class="chip"><input type="checkbox" value="尿の管（カテーテル）が入っている" /><span>尿の管が入っている</span></label>
+<label class="chip"><input type="checkbox" value="特に医療処置はない" /><span>特に医療処置はない</span></label>
+<label class="chip"><input type="checkbox" value="分からない" /><span>分からない</span></label>
+</div>
 </fieldset>
 
 <!-- 5 世帯と住まい -->
@@ -525,6 +548,141 @@ line-height: 1.8;
 <label class="field-label" for="freeText">いま一番不安なこと</label>
 <textarea id="freeText" rows="4" placeholder="例：転院先が決まるのか不安です。何を聞けばいいかも分かりません。"></textarea>
 </fieldset>
+
+<!-- 10 同居家族の状況（任意） -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">10</span><span class="sec-title">同居家族の状況</span><span class="opt-badge">任意・分かる範囲で</span></span></legend>
+<p class="sec-hint">答えなくても相談文は作れます。答えた分だけ、世帯全体を見た回答になりやすくなります。</p>
+
+<p class="group-label">同居している家族に、介護や障害のある人はいますか</p>
+<div class="chips" data-group="familyCare" data-single="1">
+<label class="chip"><input type="radio" name="familyCare" value="同居家族に介護や障害のある人がいる" /><span>いる</span></label>
+<label class="chip"><input type="radio" name="familyCare" value="同居家族に介護や障害のある人はいない" /><span>いない</span></label>
+<label class="chip"><input type="radio" name="familyCare" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">その家族は、親から見て誰ですか（いくつでも）</p>
+<div class="chips" data-group="familyWho">
+<label class="chip"><input type="checkbox" value="配偶者（もう一方の親）" /><span>配偶者（もう一方の親）</span></label>
+<label class="chip"><input type="checkbox" value="きょうだい" /><span>きょうだい</span></label>
+<label class="chip"><input type="checkbox" value="子の家族" /><span>子の家族</span></label>
+<label class="chip"><input type="checkbox" value="その他の家族" /><span>その他の家族</span></label>
+<label class="chip"><input type="checkbox" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">その家族の年齢帯</p>
+<div class="chips" data-group="familyAge" data-single="1">
+<label class="chip"><input type="radio" name="familyAge" value="60代未満" /><span>60代未満</span></label>
+<label class="chip"><input type="radio" name="familyAge" value="60代" /><span>60代</span></label>
+<label class="chip"><input type="radio" name="familyAge" value="70代" /><span>70代</span></label>
+<label class="chip"><input type="radio" name="familyAge" value="80代" /><span>80代</span></label>
+<label class="chip"><input type="radio" name="familyAge" value="90歳以上" /><span>90歳以上</span></label>
+<label class="chip"><input type="radio" name="familyAge" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">その家族の要介護度</p>
+<div class="chips" data-group="familyCareLevel" data-single="1">
+<label class="chip"><input type="radio" name="familyCareLevel" value="まだ申請していない・認定なし" /><span>認定なし・未申請</span></label>
+<label class="chip"><input type="radio" name="familyCareLevel" value="要支援1〜2" /><span>要支援1〜2</span></label>
+<label class="chip"><input type="radio" name="familyCareLevel" value="要介護1〜2" /><span>要介護1〜2</span></label>
+<label class="chip"><input type="radio" name="familyCareLevel" value="要介護3〜5" /><span>要介護3〜5</span></label>
+<label class="chip"><input type="radio" name="familyCareLevel" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">その家族の障害の程度</p>
+<div class="chips" data-group="familyDisability" data-single="1">
+<label class="chip"><input type="radio" name="familyDisability" value="障害はない" /><span>障害はない</span></label>
+<label class="chip"><input type="radio" name="familyDisability" value="身体障害者手帳 1〜2級" /><span>身体障害 1〜2級</span></label>
+<label class="chip"><input type="radio" name="familyDisability" value="身体障害者手帳 3〜4級" /><span>身体障害 3〜4級</span></label>
+<label class="chip"><input type="radio" name="familyDisability" value="身体障害者手帳 5〜6級" /><span>身体障害 5〜6級</span></label>
+<label class="chip"><input type="radio" name="familyDisability" value="精神・知的の障害がある" /><span>精神・知的の障害</span></label>
+<label class="chip"><input type="radio" name="familyDisability" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">その家族の年金（年額・だいたい）</p>
+<div class="chips" data-group="familyPension" data-single="1">
+<label class="chip"><input type="radio" name="familyPension" value="年100万円未満" /><span>年100万円未満</span></label>
+<label class="chip"><input type="radio" name="familyPension" value="年100万〜200万円" /><span>年100万〜200万円</span></label>
+<label class="chip"><input type="radio" name="familyPension" value="年200万〜300万円" /><span>年200万〜300万円</span></label>
+<label class="chip"><input type="radio" name="familyPension" value="年300万円以上" /><span>年300万円以上</span></label>
+<label class="chip"><input type="radio" name="familyPension" value="年金はもらっていない" /><span>もらっていない</span></label>
+<label class="chip"><input type="radio" name="familyPension" value="分からない" /><span>分からない</span></label>
+</div>
+
+<label class="field-label" for="familyNote">同居家族の補足（あれば）</label>
+<input type="text" id="familyNote" placeholder="例：母は車椅子を使っている／介護サービスを使っている" />
+</fieldset>
+
+<!-- 11 相談者自身の収入と扶養（任意） -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">11</span><span class="sec-title">相談者自身の収入と扶養</span><span class="opt-badge">任意・分かる範囲で</span></span></legend>
+<p class="sec-hint">住民税非課税世帯かどうかは、相談者自身の収入や扶養の状態でも変わります。正確な金額は不要です。</p>
+
+<p class="group-label">相談者自身の収入</p>
+<div class="chips" data-group="selfIncome" data-single="1">
+<label class="chip"><input type="radio" name="selfIncome" value="収入はほぼなし" /><span>ほぼなし</span></label>
+<label class="chip"><input type="radio" name="selfIncome" value="収入は少しある" /><span>少しある</span></label>
+<label class="chip"><input type="radio" name="selfIncome" value="収入は普通にある" /><span>普通にある</span></label>
+<label class="chip"><input type="radio" name="selfIncome" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">誰かの扶養に入っていますか</p>
+<div class="chips" data-group="selfDependent" data-single="1">
+<label class="chip"><input type="radio" name="selfDependent" value="親の扶養に入っている" /><span>親の扶養に入っている</span></label>
+<label class="chip"><input type="radio" name="selfDependent" value="配偶者の扶養に入っている" /><span>配偶者の扶養に入っている</span></label>
+<label class="chip"><input type="radio" name="selfDependent" value="誰の扶養にも入っていない" /><span>入っていない</span></label>
+<label class="chip"><input type="radio" name="selfDependent" value="分からない" /><span>分からない</span></label>
+</div>
+
+<label class="field-label" for="selfNote">収入・扶養の補足（あれば）</label>
+<input type="text" id="selfNote" placeholder="例：年金をもらっている／働き始めたばかり" />
+</fieldset>
+
+<!-- 12 すでに言われたこと（任意） -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">12</span><span class="sec-title">病院・施設・役所から、すでに言われたこと</span><span class="opt-badge">任意・分かる範囲で</span></span></legend>
+<p class="sec-hint">すでに言われていることが分かると、AIが「次に何を聞くべきか」を具体的にできます。</p>
+
+<p class="group-label">期限について言われたこと</p>
+<div class="chips" data-group="toldDeadline" data-single="1">
+<label class="chip"><input type="radio" name="toldDeadline" value="入院できる期間の目安を言われた" /><span>入院期間の目安を言われた</span></label>
+<label class="chip"><input type="radio" name="toldDeadline" value="転院先を決める期限を言われた" /><span>転院先を決める期限を言われた</span></label>
+<label class="chip"><input type="radio" name="toldDeadline" value="申請の期限を言われた" /><span>申請の期限を言われた</span></label>
+<label class="chip"><input type="radio" name="toldDeadline" value="期限については特に言われていない" /><span>特に言われていない</span></label>
+<label class="chip"><input type="radio" name="toldDeadline" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">提示された選択肢（いくつでも）</p>
+<div class="chips" data-group="toldOptions">
+<label class="chip"><input type="checkbox" value="病院系（医療療養病床など）を提示された" /><span>病院系</span></label>
+<label class="chip"><input type="checkbox" value="介護施設系（介護医療院・特養・老健など）を提示された" /><span>介護施設系</span></label>
+<label class="chip"><input type="checkbox" value="自宅介護を提示された" /><span>自宅介護</span></label>
+<label class="chip"><input type="checkbox" value="候補先の名前を具体的に提示された" /><span>候補先の名前を言われた</span></label>
+<label class="chip"><input type="checkbox" value="まだ選択肢は提示されていない" /><span>まだ提示されていない</span></label>
+<label class="chip"><input type="checkbox" value="分からない" /><span>分からない</span></label>
+</div>
+
+<label class="field-label" for="toldNote">言われたことの内容（あれば）</label>
+<textarea id="toldNote" rows="3" placeholder="例：3か月を超えると入院が難しいと言われた／病院系か介護施設系か聞かれた"></textarea>
+<p class="field-note">担当者の氏名は書かないでください。言われた内容だけで十分です。</p>
+</fieldset>
+
+<!-- 13 すでに伝えた家族の限界（任意） -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">13</span><span class="sec-title">すでに伝えた家族の限界</span><span class="opt-badge">任意・分かる範囲で</span></span></legend>
+<p class="sec-hint">家族の事情をすでに伝えているかどうかで、次にやることが変わります。同じ説明を繰り返さずに済みます。</p>
+
+<p class="group-label">家族の事情や限界を、病院や役所へ伝えましたか</p>
+<div class="chips" data-group="toldLimits" data-single="1">
+<label class="chip"><input type="radio" name="toldLimits" value="家族の限界はすでに伝えた" /><span>伝えた</span></label>
+<label class="chip"><input type="radio" name="toldLimits" value="家族の限界は一部だけ伝えた" /><span>一部だけ伝えた</span></label>
+<label class="chip"><input type="radio" name="toldLimits" value="家族の限界はまだ伝えていない" /><span>まだ伝えていない</span></label>
+<label class="chip"><input type="radio" name="toldLimits" value="分からない" /><span>分からない</span></label>
+</div>
+
+<label class="field-label" for="toldLimitsNote">伝えた内容（あれば）</label>
+<textarea id="toldLimitsNote" rows="3" placeholder="例：自分の体調のこと、母が車椅子であること、家で面倒を見るのは無理だと伝えた"></textarea>
+</fieldset>
 </form>
 
 <section class="output-card" aria-label="チャットに貼る文章">
@@ -582,6 +740,9 @@ return el? el.value.trim(): '';
 function line(label, value) {
 return '■' + label + '：' + (value? value: '不明');
 }
+function optLine(lines, label, value) {
+if (value) lines.push('■' + label + '：' + value);
+}
 
 function build() {
 var deadline = single('deadline');
@@ -598,6 +759,12 @@ var hopes = multi('hopes');
 var hopeNote = text('hopeNote');
 if (hopes && hopeNote) hopes = hopes + '（補足：' + hopeNote + '）';
 else if (!hopes && hopeNote) hopes = hopeNote;
+
+var medical = multi('medical');
+var selfIncome = single('selfIncome');
+var selfNote = text('selfNote');
+if (selfIncome && selfNote) selfIncome = selfIncome + '（補足：' + selfNote + '）';
+else if (!selfIncome && selfNote) selfIncome = selfNote;
 
 var lines = [];
 lines.push('あなたが自分や家族を守るAI（介護で親子共倒れは回避しよう！）として相談に乗ってください。');
@@ -623,6 +790,21 @@ lines.push(line('子の仕事や体調などの事情', multi('childCircumstance
 lines.push(line('希望', hopes));
 lines.push(line('絶対に避けたいこと', multi('avoid')));
 lines.push(line('いま一番不安なこと', text('freeText')));
+optLine(lines, '受けている医療処置', medical);
+optLine(lines, '同居家族に介護や障害のある人', single('familyCare'));
+optLine(lines, 'その家族（親から見た関係）', multi('familyWho'));
+optLine(lines, 'その家族の年齢帯', single('familyAge'));
+optLine(lines, 'その家族の要介護度', single('familyCareLevel'));
+optLine(lines, 'その家族の障害の程度', single('familyDisability'));
+optLine(lines, 'その家族の年金（年額・だいたい）', single('familyPension'));
+optLine(lines, '同居家族の補足', text('familyNote'));
+optLine(lines, '相談者自身の収入', selfIncome);
+optLine(lines, '相談者の扶養の状況', single('selfDependent'));
+optLine(lines, '病院などから言われた期限', single('toldDeadline'));
+optLine(lines, '病院・施設・役所から提示された選択肢', multi('toldOptions'));
+optLine(lines, '病院・施設・役所から言われたこと', text('toldNote'));
+optLine(lines, '家族の限界をすでに伝えたか', single('toldLimits'));
+optLine(lines, 'すでに伝えた家族の限界の内容', text('toldLimitsNote'));
 lines.push('');
 lines.push('');
 lines.push('足りない情報は、一度に最大3つまで質問してください。「分からない」「だいたい」でも答えられる聞き方にしてください。金額は正確な額ではなく、範囲で聞いてください。氏名・住所・口座番号・保険証番号などの個人情報は求めないでください。');
@@ -639,13 +821,17 @@ lines.push('条件を確認せずに対象かどうかを断定せず、一番�
 var out = lines.join('\n');
 preview.value = out;
 
-var filled = 0, total = 20;
+var filled = 0, total = 35;
 var checks = [
 multi('troubles'), deadline, single('role'), single('age'), single('place'),
 single('carelevel'), health, single('living'), single('household'), text('city'),
 multi('pensionType'), single('pensionAmount'), single('savings'), single('tax'),
 single('takein'), single('distance'), multi('childCircumstances'), hopes,
-multi('avoid'), text('freeText')
+multi('avoid'), text('freeText'),
+medical, single('familyCare'), multi('familyWho'), single('familyAge'),
+single('familyCareLevel'), single('familyDisability'), single('familyPension'),
+text('familyNote'), selfIncome, single('selfDependent'), single('toldDeadline'),
+multi('toldOptions'), text('toldNote'), single('toldLimits'), text('toldLimitsNote')
 ];
 for (var i = 0; i < checks.length; i++) if (checks[i]) filled++;
 progressLine.textContent = '入力済み：' + filled + ' / ' + total + ' 項目（全部埋めなくてもコピーできます）';
@@ -729,6 +915,10 @@ document.getElementById('healthNote').value = '';
 document.getElementById('hopeNote').value = '';
 document.getElementById('city').value = '';
 document.getElementById('freeText').value = '';
+document.getElementById('familyNote').value = '';
+document.getElementById('selfNote').value = '';
+document.getElementById('toldNote').value = '';
+document.getElementById('toldLimitsNote').value = '';
 clearBtn.classList.remove('confirm');
 clearBtn.textContent = '入力を全部消す';
 copyStatus.textContent = '入力を全部消しました。';
