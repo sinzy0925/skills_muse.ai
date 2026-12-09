@@ -485,12 +485,11 @@ line-height: 1.8;
 <legend><span class="sec-head"><span class="sec-num">7</span><span class="sec-title">子の限界・事情</span></span></legend>
 <p class="sec-hint">「全部、子が面倒を見る」を減らすための大事な情報です。正直に選んで大丈夫です。</p>
 
-<p class="group-label">親を引き取って一緒に住めるか</p>
+<p class="group-label">退院後、家で介護できますか</p>
 <div class="chips" data-group="takein" data-single="1">
-<label class="chip"><input type="radio" name="takein" value="一緒に住める" /><span>一緒に住める</span></label>
-<label class="chip"><input type="radio" name="takein" value="一緒には住めない" /><span>一緒には住めない</span></label>
-<label class="chip"><input type="radio" name="takein" value="短期間なら可能" /><span>短期間なら可能</span></label>
-<label class="chip"><input type="radio" name="takein" value="まだ決められない" /><span>まだ決められない</span></label>
+<label class="chip"><input type="radio" name="takein" value="家で介護できる" /><span>家で介護できる</span></label>
+<label class="chip"><input type="radio" name="takein" value="条件がそろえばできるかもしれない" /><span>条件がそろえばできるかもしれない</span></label>
+<label class="chip"><input type="radio" name="takein" value="家では介護できない" /><span>家では介護できない</span></label>
 <label class="chip"><input type="radio" name="takein" value="分からない" /><span>分からない</span></label>
 </div>
 
@@ -798,7 +797,7 @@ lines.push(line('年金の種類', multi('pensionType')));
 lines.push(line('年金の額（年額・だいたい）', single('pensionAmount')));
 lines.push(line('貯蓄（だいたいの範囲）', single('savings')));
 lines.push(line('住民税', single('tax')));
-lines.push(line('親を引き取って一緒に住めるか', single('takein')));
+lines.push(line('退院後、家で介護できるか', single('takein')));
 lines.push(line('親のところへ通える距離', single('distance')));
 lines.push(line('子の仕事や体調などの事情', multi('childCircumstances')));
 lines.push(line('希望', hopes));
