@@ -49,6 +49,8 @@ https://github.com/sinzy0925/skills_muse.ai/archive/refs/heads/main.zip
 https://github.com/sinzy0925/skills_muse.ai/archive/refs/heads/main.zip
 1. 上記のZIPをダウンロードして、展開する。
 2. 展開したフォルダの中の muse_install_anata_ga_mamoru_ai スキルを実行して、「あなたが自分や家族を守るAI」のセットだけをインストールして。
+
+インストールの前に、Muse が中身を読んで危ない動きが書かれていないかを確認し、結果を見せます。結果を見てから、入れるかどうか決められます。
 ```
 
 ## トークンメーター
