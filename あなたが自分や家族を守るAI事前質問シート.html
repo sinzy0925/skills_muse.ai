@@ -680,6 +680,20 @@ line-height: 1.8;
 <label class="chip"><input type="radio" name="toldLimits" value="分からない" /><span>分からない</span></label>
 </div>
 
+<p class="group-label">誰に伝えたか（いくつでも）</p>
+<div class="chips" data-group="toldTo">
+<label class="chip"><input type="checkbox" value="医療ソーシャルワーカー" /><span>医療ソーシャルワーカー</span></label>
+<label class="chip"><input type="checkbox" value="医師" /><span>医師</span></label>
+<label class="chip"><input type="checkbox" value="看護師" /><span>看護師</span></label>
+<label class="chip"><input type="checkbox" value="ケアマネジャー" /><span>ケアマネジャー</span></label>
+<label class="chip"><input type="checkbox" value="施設の相談員" /><span>施設の相談員</span></label>
+<label class="chip"><input type="checkbox" value="役所の窓口" /><span>役所の窓口</span></label>
+<label class="chip"><input type="checkbox" value="家族" /><span>家族</span></label>
+<label class="chip"><input type="checkbox" value="その他" /><span>その他</span></label>
+<label class="chip"><input type="checkbox" value="分からない" /><span>分からない</span></label>
+<label class="chip"><input type="checkbox" value="まだ誰にも伝えていない" /><span>まだ誰にも伝えていない</span></label>
+</div>
+
 <label class="field-label" for="toldLimitsNote">伝えた内容（あれば）</label>
 <textarea id="toldLimitsNote" rows="3" placeholder="例：自分の体調のこと、母が車椅子であること、家で面倒を見るのは無理だと伝えた"></textarea>
 </fieldset>
@@ -804,6 +818,7 @@ optLine(lines, '病院などから言われた期限', single('toldDeadline'));
 optLine(lines, '病院・施設・役所から提示された選択肢', multi('toldOptions'));
 optLine(lines, '病院・施設・役所から言われたこと', text('toldNote'));
 optLine(lines, '家族の限界をすでに伝えたか', single('toldLimits'));
+optLine(lines, 'すでに伝えた家族の限界（伝えた相手）', multi('toldTo'));
 optLine(lines, 'すでに伝えた家族の限界の内容', text('toldLimitsNote'));
 lines.push('');
 lines.push('');
@@ -821,7 +836,7 @@ lines.push('条件を確認せずに対象かどうかを断定せず、一番�
 var out = lines.join('\n');
 preview.value = out;
 
-var filled = 0, total = 35;
+var filled = 0, total = 36;
 var checks = [
 multi('troubles'), deadline, single('role'), single('age'), single('place'),
 single('carelevel'), health, single('living'), single('household'), text('city'),
@@ -831,7 +846,7 @@ multi('avoid'), text('freeText'),
 medical, single('familyCare'), multi('familyWho'), single('familyAge'),
 single('familyCareLevel'), single('familyDisability'), single('familyPension'),
 text('familyNote'), selfIncome, single('selfDependent'), single('toldDeadline'),
-multi('toldOptions'), text('toldNote'), single('toldLimits'), text('toldLimitsNote')
+multi('toldOptions'), text('toldNote'), single('toldLimits'), multi('toldTo'), text('toldLimitsNote')
 ];
 for (var i = 0; i < checks.length; i++) if (checks[i]) filled++;
 progressLine.textContent = '入力済み：' + filled + ' / ' + total + ' 項目（全部埋めなくてもコピーできます）';
