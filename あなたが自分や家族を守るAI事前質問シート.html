@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>あなたが自分や家族を守るAI 事前質問シート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root {
+--bg: #eef4f1;
+--card: #ffffff;
+--ink: #1c2b26;
+--ink-soft: #43554d;
+--line: #c9d8d1;
+--accent: #0f6b4f;
+--accent-strong: #0a513b;
+--accent-soft: #dcefe6;
+--warn-bg: #fdf3e3;
+--warn-line: #d99a26;
+--warn-ink: #6b4a08;
+--danger: #b3261e;
+--chip-bg: #f2f6f4;
+--radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #101815;
+--card: #1b2621;
+--ink: #eef5f1;
+--ink-soft: #b3c4bb;
+--line: #3a4d44;
+--accent: #3ec79b;
+--accent-strong: #5fd8b0;
+--accent-soft: #23473a;
+--warn-bg: #3a2f16;
+--warn-line: #d99a26;
+--warn-ink: #f3d9a4;
+--danger: #ff9d94;
+--chip-bg: #232f2a;
+}
+}
+* { box-sizing: border-box;}
+html { -webkit-text-size-adjust: 100%;}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+font-size: 18px;
+line-height: 1.7;
+padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 48px;}
+
+header.intro { padding: 12px 4px 4px;}
+header.intro h1 {
+font-size: clamp(26px, 6vw, 38px);
+line-height: 1.35;
+font-weight: 900;
+margin: 0 0 10px;
+letter-spacing:.01em;
+}
+header.intro h1 .accent { color: var(--accent);}
+header.intro p.lead { margin: 0 0 18px; color: var(--ink-soft); font-size: 18px;}
+
+.steps {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 10px;
+margin: 0 0 20px;
+padding: 0;
+list-style: none;
+}
+.steps li {
+background: var(--card);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 14px 12px;
+font-size: 16px;
+line-height: 1.55;
+font-weight: 500;
+}
+.steps .num {
+display: inline-flex;
+align-items: center; justify-content: center;
+width: 30px; height: 30px;
+border-radius: 50%;
+background: var(--accent);
+color: #fff;
+font-weight: 900;
+font-size: 16px;
+margin-bottom: 8px;
+}
+@media (prefers-color-scheme: dark) {.steps .num { color: #0b1512;}}
+.steps b { display: block; font-size: 17px; margin-bottom: 2px;}
+@media (max-width: 560px) {
+.steps { grid-template-columns: 1fr;}
+.steps li { display: flex; gap: 12px; align-items: flex-start;}
+.steps .num { flex: 0 0 auto; margin-bottom: 0; margin-top: 2px;}
+}
+
+.privacy {
+background: var(--warn-bg);
+border: 2px solid var(--warn-line);
+border-radius: var(--radius);
+padding: 18px 20px;
+margin-bottom: 26px;
+color: var(--warn-ink);
+}
+.privacy h2 { margin: 0 0 6px; font-size: 21px; font-weight: 900;}
+.privacy p { margin: 0 0 8px; font-size: 17px;}
+.privacy p:last-child { margin-bottom: 0;}
+.privacy .no-list { font-weight: 700;}
+
+form { display: block;}
+fieldset.card {
+background: var(--card);
+border: 1px solid var(--line);
+border-radius: var(--radius);
+padding: 22px 20px 24px;
+margin: 0 0 18px;
+}
+fieldset.card legend {
+float: left;
+width: 100%;
+padding: 0;
+margin-bottom: 6px;
+}
+fieldset.card legend .sec-head {
+display: flex; align-items: center; gap: 12px;
+}
+.sec-num {
+flex: 0 0 auto;
+display: inline-flex; align-items: center; justify-content: center;
+width: 38px; height: 38px;
+border-radius: 12px;
+background: var(--accent-soft);
+color: var(--accent-strong);
+font-weight: 900;
+font-size: 19px;
+}
+.sec-title { font-size: 22px; font-weight: 900; line-height: 1.4;}
+.sec-hint { color: var(--ink-soft); font-size: 16px; margin: 4px 0 16px 50px;}
+.group-label { font-weight: 700; font-size: 18px; margin: 18px 0 10px;}
+.group-label:first-of-type { margin-top: 4px;}
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px;}
+.chip {
+position: relative;
+display: inline-flex;
+align-items: center;
+min-height: 52px;
+padding: 10px 18px;
+border: 2px solid var(--line);
+border-radius: 999px;
+background: var(--chip-bg);
+font-size: 18px;
+font-weight: 500;
+cursor: pointer;
+user-select: none;
+-webkit-tap-highlight-color: transparent;
+}
+.chip input {
+position: absolute;
+opacity: 0;
+width: 1px; height: 1px;
+}
+.chip:has(input:checked) {
+background: var(--accent);
+border-color: var(--accent);
+color: #fff;
+font-weight: 700;
+}
+@media (prefers-color-scheme: dark) {
+.chip:has(input:checked) { color: #0b1512;}
+}
+.chip:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px;}
+.chip:active { transform: scale(.98);}
+
+label.field-label { display: block; font-weight: 700; font-size: 18px; margin: 18px 0 8px;}
+input[type="text"], textarea {
+width: 100%;
+font: inherit;
+font-size: 18px;
+color: var(--ink);
+background: var(--card);
+border: 2px solid var(--line);
+border-radius: 12px;
+padding: 14px 16px;
+min-height: 56px;
+}
+textarea { line-height: 1.7; resize: vertical;}
+input[type="text"]:focus, textarea:focus {
+outline: 3px solid var(--accent-soft);
+border-color: var(--accent);
+}
+.field-note { color: var(--ink-soft); font-size: 15px; margin-top: 6px;}
+
+.output-card {
+background: var(--card);
+border: 2px solid var(--accent);
+border-radius: var(--radius);
+padding: 22px 20px 24px;
+margin-top: 28px;
+}
+.output-card h2 { margin: 0 0 6px; font-size: 24px; font-weight: 900;}
+.output-card p.desc { margin: 0 0 14px; color: var(--ink-soft); font-size: 16px;}
+#preview {
+background: var(--chip-bg);
+font-size: 16px;
+line-height: 1.75;
+white-space: pre-wrap;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px;}
+button {
+font: inherit;
+cursor: pointer;
+border-radius: 14px;
+min-height: 60px;
+padding: 14px 26px;
+font-size: 19px;
+font-weight: 900;
+}
+.btn-copy {
+flex: 1 1 240px;
+background: var(--accent);
+color: #fff;
+border: 2px solid var(--accent);
+}
+@media (prefers-color-scheme: dark) {.btn-copy { color: #0b1512;}}
+.btn-copy:active { background: var(--accent-strong);}
+.btn-clear {
+flex: 0 1 auto;
+background: transparent;
+color: var(--danger);
+border: 2px solid var(--danger);
+font-weight: 700;
+}
+.btn-clear.confirm { background: var(--danger); color: #fff;}
+.copy-status {
+margin-top: 12px;
+font-weight: 700;
+color: var(--accent-strong);
+min-height: 1.7em;
+font-size: 17px;
+}
+.progress-line { color: var(--ink-soft); font-size: 16px; margin-top: 4px;}
+footer.note {
+margin-top: 30px;
+color: var(--ink-soft);
+font-size: 15px;
+line-height: 1.8;
+}
+@media (prefers-reduced-motion: reduce) {
+.chip:active { transform: none;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="intro">
+<h1>あなたが自分や家族を守るAI<br /><span class="accent">事前質問シート</span></h1>
+<p class="lead">病院・介護・年金・住民税非課税の相談をAIにするとき、「何を伝えればいいか分からない」をなくすためのシートです。分かる範囲で選ぶだけで、チャットに貼れる相談文ができあがります。</p>
+<ol class="steps">
+<li><span class="num">1</span><span><b>分かる分だけ選ぶ</b>全部埋めなくて大丈夫です。「分からない」でも進めます。</span></li>
+<li><span class="num">2</span><span><b>下の文章をコピー</b>入力に合わせて、相談文が自動で組み上がります。</span></li>
+<li><span class="num">3</span><span><b>チャットに貼る</b>AIとのチャットに貼り付けて送信すれば、相談が始まります。</span></li>
+</ol>
+</header>
+
+<section class="privacy" aria-label="個人情報についての注意">
+<h2>⚠ 入れないでください</h2>
+<p class="no-list">氏名・住所・電話番号・口座番号・保険証番号・マイナンバーは、このシートにも、AIとのチャットにも入れないでください。</p>
+<p>金額は正確な額ではなく「だいたいの範囲」で選ぶ形にしてあります。市区町村は、市区町村名までで十分です。</p>
+<p>このシートに入力した内容は保存されません。ページを閉じると消えます。</p>
+</section>
+
+<form id="sheet" autocomplete="off">
+<!-- 1 困りごと -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">1</span><span class="sec-title">困りごと</span></span></legend>
+<p class="sec-hint">当てはまるものを、いくつでも選んでください。</p>
+<div class="chips" data-group="troubles">
+<label class="chip"><input type="checkbox" value="病院のこと（入院・転院・医療費）" /><span>病院のこと</span></label>
+<label class="chip"><input type="checkbox" value="介護のこと（施設・在宅・介護費用）" /><span>介護のこと</span></label>
+<label class="chip"><input type="checkbox" value="年金のこと（もらい始める時期など）" /><span>年金のこと</span></label>
+<label class="chip"><input type="checkbox" value="住民税非課税のこと" /><span>住民税非課税のこと</span></label>
+<label class="chip"><input type="checkbox" value="家族の負担のこと（誰がどこまで面倒を見るか）" /><span>家族の負担のこと</span></label>
+<label class="chip"><input type="checkbox" value="何から考えればいいか分からない" /><span>何から考えればいいか分からない</span></label>
+</div>
+</fieldset>
+
+<!-- 2 期限 -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">2</span><span class="sec-title">期限</span></span></legend>
+<p class="sec-hint">決めなければいけない時期があると、AIが優先順位を付けやすくなります。</p>
+<div class="chips" data-group="deadline" data-single="1">
+<label class="chip"><input type="radio" name="deadline" value="退院の期限がある" /><span>退院の期限がある</span></label>
+<label class="chip"><input type="radio" name="deadline" value="転院先を決める期限がある" /><span>転院先を決める期限がある</span></label>
+<label class="chip"><input type="radio" name="deadline" value="申請の期限がある" /><span>申請の期限がある</span></label>
+<label class="chip"><input type="radio" name="deadline" value="年金の判断に関わる誕生日が近い" /><span>誕生日が近い（年金）</span></label>
+<label class="chip"><input type="radio" name="deadline" value="認定や更新の期限がある" /><span>認定・更新の期限がある</span></label>
+<label class="chip"><input type="radio" name="deadline" value="特に期限はない" /><span>特に期限はない</span></label>
+<label class="chip"><input type="radio" name="deadline" value="分からない" /><span>分からない</span></label>
+</div>
+<label class="field-label" for="deadlineWhen">だいたいの時期（分かれば）</label>
+<input type="text" id="deadlineWhen" placeholder="例：来月末ごろ／あと2週間くらい" />
+<p class="field-note">正確な日付でなくて大丈夫です。空欄でも構いません。</p>
+</fieldset>
+
+<!-- 3 立場 -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">3</span><span class="sec-title">相談する人の立場</span></span></legend>
+<p class="sec-hint">相談している、あなた自身の立場です。</p>
+<div class="chips" data-group="role" data-single="1">
+<label class="chip"><input type="radio" name="role" value="親本人" /><span>親本人</span></label>
+<label class="chip"><input type="radio" name="role" value="子" /><span>子</span></label>
+<label class="chip"><input type="radio" name="role" value="配偶者" /><span>配偶者</span></label>
+<label class="chip"><input type="radio" name="role" value="きょうだい" /><span>きょうだい</span></label>
+<label class="chip"><input type="radio" name="role" value="その他の家族" /><span>その他の家族</span></label>
+<label class="chip"><input type="radio" name="role" value="分からない" /><span>分からない</span></label>
+</div>
+</fieldset>
+
+<!-- 4 親の状況 -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">4</span><span class="sec-title">親の状況</span></span></legend>
+<p class="sec-hint">相談の中心になる親御さんの状況です。ご本人の相談の場合は、ご自身の状況を選んでください。</p>
+
+<p class="group-label">年齢帯</p>
+<div class="chips" data-group="age" data-single="1">
+<label class="chip"><input type="radio" name="age" value="60代" /><span>60代</span></label>
+<label class="chip"><input type="radio" name="age" value="70代" /><span>70代</span></label>
+<label class="chip"><input type="radio" name="age" value="80代" /><span>80代</span></label>
+<label class="chip"><input type="radio" name="age" value="90歳以上" /><span>90歳以上</span></label>
+<label class="chip"><input type="radio" name="age" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">いまいる場所</p>
+<div class="chips" data-group="place" data-single="1">
+<label class="chip"><input type="radio" name="place" value="自宅" /><span>自宅</span></label>
+<label class="chip"><input type="radio" name="place" value="病院に入院中" /><span>病院に入院中</span></label>
+<label class="chip"><input type="radio" name="place" value="介護施設" /><span>介護施設</span></label>
+<label class="chip"><input type="radio" name="place" value="実家（子とは別居）" /><span>実家（別居）</span></label>
+<label class="chip"><input type="radio" name="place" value="その他" /><span>その他</span></label>
+<label class="chip"><input type="radio" name="place" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">要介護度</p>
+<div class="chips" data-group="carelevel" data-single="1">
+<label class="chip"><input type="radio" name="carelevel" value="まだ申請していない" /><span>まだ申請していない</span></label>
+<label class="chip"><input type="radio" name="carelevel" value="要支援1〜2" /><span>要支援1〜2</span></label>
+<label class="chip"><input type="radio" name="carelevel" value="要介護1" /><span>要介護1</span></label>
+<label class="chip"><input type="radio" name="carelevel" value="要介護2" /><span>要介護2</span></label>
+<label class="chip"><input type="radio" name="carelevel" value="要介護3" /><span>要介護3</span></label>
+<label class="chip"><input type="radio" name="carelevel" value="要介護4" /><span>要介護4</span></label>
+<label class="chip"><input type="radio" name="carelevel" value="要介護5" /><span>要介護5</span></label>
+<label class="chip"><input type="radio" name="carelevel" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">病気や体の状態（いくつでも）</p>
+<div class="chips" data-group="health">
+<label class="chip"><input type="checkbox" value="入院中・治療中" /><span>入院中・治療中</span></label>
+<label class="chip"><input type="checkbox" value="歩くのが大変" /><span>歩くのが大変</span></label>
+<label class="chip"><input type="checkbox" value="車椅子を使っている" /><span>車椅子</span></label>
+<label class="chip"><input type="checkbox" value="認知症の心配がある" /><span>認知症の心配</span></label>
+<label class="chip"><input type="checkbox" value="食べる・飲み込むのが大変" /><span>食べる・飲み込むのが大変</span></label>
+<label class="chip"><input type="checkbox" value="特に大きな病気はない" /><span>特に大きな病気はない</span></label>
+<label class="chip"><input type="checkbox" value="分からない" /><span>分からない</span></label>
+</div>
+<label class="field-label" for="healthNote">体の状態の補足（あれば）</label>
+<input type="text" id="healthNote" placeholder="例：熱が続いている／リハビリ中" />
+</fieldset>
+
+<!-- 5 世帯と住まい -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">5</span><span class="sec-title">世帯と住まい</span></span></legend>
+<p class="sec-hint">制度の多くは「世帯」が単位になります。同居かどうかで使える制度が変わります。</p>
+
+<p class="group-label">親との同居・別居</p>
+<div class="chips" data-group="living" data-single="1">
+<label class="chip"><input type="radio" name="living" value="親と同居している" /><span>親と同居</span></label>
+<label class="chip"><input type="radio" name="living" value="別居（近くに住んでいる）" /><span>別居（近く）</span></label>
+<label class="chip"><input type="radio" name="living" value="別居（遠方に住んでいる）" /><span>別居（遠方）</span></label>
+<label class="chip"><input type="radio" name="living" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">親が誰と住んでいるか</p>
+<div class="chips" data-group="household" data-single="1">
+<label class="chip"><input type="radio" name="household" value="親夫婦で暮らしている" /><span>親夫婦で</span></label>
+<label class="chip"><input type="radio" name="household" value="親が一人暮らし" /><span>一人暮らし</span></label>
+<label class="chip"><input type="radio" name="household" value="子と同居" /><span>子と同居</span></label>
+<label class="chip"><input type="radio" name="household" value="施設・病院にいる" /><span>施設・病院にいる</span></label>
+<label class="chip"><input type="radio" name="household" value="分からない" /><span>分からない</span></label>
+</div>
+
+<label class="field-label" for="city">市区町村</label>
+<input type="text" id="city" placeholder="例：大阪府堺市" />
+<p class="field-note">市区町村名までで十分です。番地は入れないでください。制度は自治体で違うことがあるため、AIの回答が正確になります。</p>
+</fieldset>
+
+<!-- 6 お金 -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">6</span><span class="sec-title">お金</span></span></legend>
+<p class="sec-hint">正確な金額は不要です。だいたいの範囲で選んでください。</p>
+
+<p class="group-label">年金の種類（いくつでも）</p>
+<div class="chips" data-group="pensionType">
+<label class="chip"><input type="checkbox" value="老齢年金" /><span>老齢年金</span></label>
+<label class="chip"><input type="checkbox" value="障害年金" /><span>障害年金</span></label>
+<label class="chip"><input type="checkbox" value="遺族年金" /><span>遺族年金</span></label>
+<label class="chip"><input type="checkbox" value="まだ年金をもらっていない" /><span>まだもらっていない</span></label>
+<label class="chip"><input type="checkbox" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">年金の額（年額・だいたい）</p>
+<div class="chips" data-group="pensionAmount" data-single="1">
+<label class="chip"><input type="radio" name="pensionAmount" value="年100万円未満" /><span>年100万円未満</span></label>
+<label class="chip"><input type="radio" name="pensionAmount" value="年100万〜200万円" /><span>年100万〜200万円</span></label>
+<label class="chip"><input type="radio" name="pensionAmount" value="年200万〜300万円" /><span>年200万〜300万円</span></label>
+<label class="chip"><input type="radio" name="pensionAmount" value="年300万円以上" /><span>年300万円以上</span></label>
+<label class="chip"><input type="radio" name="pensionAmount" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">貯蓄（だいたいの範囲）</p>
+<div class="chips" data-group="savings" data-single="1">
+<label class="chip"><input type="radio" name="savings" value="100万円未満" /><span>100万円未満</span></label>
+<label class="chip"><input type="radio" name="savings" value="100万〜500万円" /><span>100万〜500万円</span></label>
+<label class="chip"><input type="radio" name="savings" value="500万〜1,000万円" /><span>500万〜1,000万円</span></label>
+<label class="chip"><input type="radio" name="savings" value="1,000万〜1,500万円" /><span>1,000万〜1,500万円</span></label>
+<label class="chip"><input type="radio" name="savings" value="1,500万円以上" /><span>1,500万円以上</span></label>
+<label class="chip"><input type="radio" name="savings" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">住民税</p>
+<div class="chips" data-group="tax" data-single="1">
+<label class="chip"><input type="radio" name="tax" value="住民税は非課税だと思う" /><span>非課税だと思う</span></label>
+<label class="chip"><input type="radio" name="tax" value="住民税は課税だと思う" /><span>課税だと思う</span></label>
+<label class="chip"><input type="radio" name="tax" value="世帯全員が非課税かどうか分からない" /><span>世帯全員が非課税か分からない</span></label>
+<label class="chip"><input type="radio" name="tax" value="分からない" /><span>分からない</span></label>
+</div>
+</fieldset>
+
+<!-- 7 子の限界 -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">7</span><span class="sec-title">子の限界・事情</span></span></legend>
+<p class="sec-hint">「全部、子が面倒を見る」を減らすための大事な情報です。正直に選んで大丈夫です。</p>
+
+<p class="group-label">親を引き取って一緒に住めるか</p>
+<div class="chips" data-group="takein" data-single="1">
+<label class="chip"><input type="radio" name="takein" value="一緒に住める" /><span>一緒に住める</span></label>
+<label class="chip"><input type="radio" name="takein" value="一緒には住めない" /><span>一緒には住めない</span></label>
+<label class="chip"><input type="radio" name="takein" value="短期間なら可能" /><span>短期間なら可能</span></label>
+<label class="chip"><input type="radio" name="takein" value="まだ決められない" /><span>まだ決められない</span></label>
+<label class="chip"><input type="radio" name="takein" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">親のところへ通える距離</p>
+<div class="chips" data-group="distance" data-single="1">
+<label class="chip"><input type="radio" name="distance" value="30分以内ですぐ行ける" /><span>30分以内</span></label>
+<label class="chip"><input type="radio" name="distance" value="1時間くらい" /><span>1時間くらい</span></label>
+<label class="chip"><input type="radio" name="distance" value="半日かかる" /><span>半日かかる</span></label>
+<label class="chip"><input type="radio" name="distance" value="ほとんど行けない" /><span>ほとんど行けない</span></label>
+<label class="chip"><input type="radio" name="distance" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">仕事や体調などの事情（いくつでも）</p>
+<div class="chips" data-group="childCircumstances">
+<label class="chip"><input type="checkbox" value="仕事が忙しい" /><span>仕事が忙しい</span></label>
+<label class="chip"><input type="checkbox" value="自分の体調に不安がある" /><span>自分の体調に不安</span></label>
+<label class="chip"><input type="checkbox" value="自分の家族の世話もある" /><span>自分の家族の世話もある</span></label>
+<label class="chip"><input type="checkbox" value="経済的に余裕がない" /><span>経済的に余裕がない</span></label>
+<label class="chip"><input type="checkbox" value="特に大きな事情はない" /><span>特に大きな事情はない</span></label>
+<label class="chip"><input type="checkbox" value="分からない" /><span>分からない</span></label>
+</div>
+</fieldset>
+
+<!-- 8 希望と避けたいこと -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">8</span><span class="sec-title">希望と、絶対に避けたいこと</span></span></legend>
+<p class="sec-hint">安さだけでなく、何を大事にしたいかをAIに伝えます。</p>
+
+<p class="group-label">希望（いくつでも）</p>
+<div class="chips" data-group="hopes">
+<label class="chip"><input type="checkbox" value="できるだけ費用を抑えたい" /><span>費用を抑えたい</span></label>
+<label class="chip"><input type="checkbox" value="親が安心できる場所・環境にしたい" /><span>親が安心できる環境</span></label>
+<label class="chip"><input type="checkbox" value="できれば家で過ごしたい・過ごさせたい" /><span>家で過ごしたい</span></label>
+<label class="chip"><input type="checkbox" value="早く決めて落ち着きたい" /><span>早く決めたい</span></label>
+<label class="chip"><input type="checkbox" value="分からない" /><span>分からない</span></label>
+</div>
+
+<p class="group-label">絶対に避けたいこと（いくつでも）</p>
+<div class="chips" data-group="avoid">
+<label class="chip"><input type="checkbox" value="子が全部を抱え込むこと" /><span>子が全部抱え込むこと</span></label>
+<label class="chip"><input type="checkbox" value="親子で共倒れすること" /><span>親子で共倒れすること</span></label>
+<label class="chip"><input type="checkbox" value="申請漏れで損をすること" /><span>申請漏れで損すること</span></label>
+<label class="chip"><input type="checkbox" value="家族で揉めること" /><span>家族で揉めること</span></label>
+<label class="chip"><input type="checkbox" value="分からない" /><span>分からない</span></label>
+</div>
+
+<label class="field-label" for="hopeNote">希望の補足（あれば）</label>
+<input type="text" id="hopeNote" placeholder="例：父は病院系を希望している／母の負担を減らしたい" />
+</fieldset>
+
+<!-- 9 自由記入 -->
+<fieldset class="card">
+<legend><span class="sec-head"><span class="sec-num">9</span><span class="sec-title">自由記入</span></span></legend>
+<p class="sec-hint">うまく言葉にできなくて大丈夫です。いまの気持ちのままで書いてください。</p>
+<label class="field-label" for="freeText">いま一番不安なこと</label>
+<textarea id="freeText" rows="4" placeholder="例：転院先が決まるのか不安です。何を聞けばいいかも分かりません。"></textarea>
+</fieldset>
+</form>
+
+<section class="output-card" aria-label="チャットに貼る文章">
+<h2>チャットに貼る文章</h2>
+<p class="desc">上の入力に合わせて自動で作られます。困りごとを1つ選ぶだけでもコピーできます。足りない部分は「不明」と書かれ、AIがあとから聞いてくれます。</p>
+<textarea id="preview" rows="16" readonly aria-label="生成された相談文"></textarea>
+<div class="actions">
+<button type="button" class="btn-copy" id="copyBtn">文章をコピーする</button>
+<button type="button" class="btn-clear" id="clearBtn">入力を全部消す</button>
+</div>
+<p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+<p class="progress-line" id="progressLine"></p>
+</section>
+
+<footer class="note">
+<p>コピーした文章は、AIとのチャットの最初のメッセージとして貼り付けてください。制度の金額や条件は変わることがあるため、AIの回答は目安として、最後は病院・役所・年金事務所などの公式な案内で確認してください。</p>
+</footer>
+</div>
+
+<script>
+(function () {
+var form = document.getElementById('sheet');
+var preview = document.getElementById('preview');
+var copyBtn = document.getElementById('copyBtn');
+var clearBtn = document.getElementById('clearBtn');
+var copyStatus = document.getElementById('copyStatus');
+var progressLine = document.getElementById('progressLine');
+
+function groupValues(name) {
+var box = form.querySelector('[data-group="' + name + '"]');
+if (!box) return [];
+var inputs = box.querySelectorAll('input:checked');
+var vals = [];
+for (var i = 0; i < inputs.length; i++) vals.push(inputs[i].value);
+return vals;
+}
+function single(name) {
+var v = groupValues(name);
+return v.length? v[0]: '';
+}
+function multi(name) {
+var v = groupValues(name);
+return v.length? v.join('、'): '';
+}
+function text(id) {
+var el = document.getElementById(id);
+return el? el.value.trim(): '';
+}
+function line(label, value) {
+return '■' + label + '：' + (value? value: '不明');
+}
+
+function build() {
+var deadline = single('deadline');
+var when = text('deadlineWhen');
+if (deadline && when) deadline = deadline + '（だいたいの時期：' + when + '）';
+else if (!deadline && when) deadline = '時期のみ記入（' + when + '）';
+
+var health = multi('health');
+var healthNote = text('healthNote');
+if (health && healthNote) health = health + '（補足：' + healthNote + '）';
+else if (!health && healthNote) health = healthNote;
+
+var hopes = multi('hopes');
+var hopeNote = text('hopeNote');
+if (hopes && hopeNote) hopes = hopes + '（補足：' + hopeNote + '）';
+else if (!hopes && hopeNote) hopes = hopeNote;
+
+var lines = [];
+lines.push('あなたが自分や家族を守るAI（介護で親子共倒れは回避しよう！）として相談に乗ってください。');
+lines.push('');
+lines.push('');
+lines.push(line('困りごと', multi('troubles')));
+lines.push(line('期限', deadline));
+lines.push(line('相談する人の立場', single('role')));
+lines.push(line('親の年齢帯', single('age')));
+lines.push(line('親がいまいる場所', single('place')));
+lines.push(line('要介護度', single('carelevel')));
+lines.push(line('病気や体の状態', health));
+lines.push(line('親との同居・別居', single('living')));
+lines.push(line('親の住まい方', single('household')));
+lines.push(line('市区町村', text('city')));
+lines.push(line('年金の種類', multi('pensionType')));
+lines.push(line('年金の額（年額・だいたい）', single('pensionAmount')));
+lines.push(line('貯蓄（だいたいの範囲）', single('savings')));
+lines.push(line('住民税', single('tax')));
+lines.push(line('親を引き取って一緒に住めるか', single('takein')));
+lines.push(line('親のところへ通える距離', single('distance')));
+lines.push(line('子の仕事や体調などの事情', multi('childCircumstances')));
+lines.push(line('希望', hopes));
+lines.push(line('絶対に避けたいこと', multi('avoid')));
+lines.push(line('いま一番不安なこと', text('freeText')));
+lines.push('');
+lines.push('');
+lines.push('足りない情報は、一度に最大3つまで質問してください。「分からない」「だいたい」でも答えられる聞き方にしてください。金額は正確な額ではなく、範囲で聞いてください。氏名・住所・口座番号・保険証番号などの個人情報は求めないでください。');
+lines.push('回答では、次の順で示してください。');
+lines.push('1. いまの困りごとの整理（言い換え）');
+lines.push('2. 期限と、注意が必要な点');
+lines.push('3. 選べる選択肢（費用・家族の負担・あとから変更できるか、を含めて）');
+lines.push('4. 制度で安くできる可能性と、確認が必要な条件');
+lines.push('5. 親の視点と、子の視点の両方');
+lines.push('6. 次に病院・役所・施設などへ聞くときに、そのまま使える質問文');
+lines.push('7. 今日やる次の一手（1つだけ）');
+lines.push('条件を確認せずに対象かどうかを断定せず、一番安い案だけを正解としないでください。');
+
+var out = lines.join('\n');
+preview.value = out;
+
+var filled = 0, total = 20;
+var checks = [
+multi('troubles'), deadline, single('role'), single('age'), single('place'),
+single('carelevel'), health, single('living'), single('household'), text('city'),
+multi('pensionType'), single('pensionAmount'), single('savings'), single('tax'),
+single('takein'), single('distance'), multi('childCircumstances'), hopes,
+multi('avoid'), text('freeText')
+];
+for (var i = 0; i < checks.length; i++) if (checks[i]) filled++;
+progressLine.textContent = '入力済み：' + filled + ' / ' + total + ' 項目（全部埋めなくてもコピーできます）';
+return out;
+}
+
+form.addEventListener('input', function () {
+copyStatus.textContent = '';
+build();
+});
+form.addEventListener('change', build);
+build();
+
+copyBtn.addEventListener('click', function () {
+var out = build();
+function done() {
+copyStatus.textContent = 'コピーしました。AIとのチャットに貼り付けてください。';
+}
+function fallback() {
+preview.focus();
+preview.select();
+try {
+document.execCommand('copy');
+done();
+} catch (e) {
+copyStatus.textContent = 'コピーできませんでした。文章の枠内を長押し（または右クリック）してコピーしてください。';
+}
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(out).then(done, fallback);
+} else {
+fallback();
+}
+});
+
+var clearTimer = null;
+clearBtn.addEventListener('click', function () {
+if (clearBtn.classList.contains('confirm')) {
+form.reset();
+document.getElementById('deadlineWhen').value = '';
+document.getElementById('healthNote').value = '';
+document.getElementById('hopeNote').value = '';
+document.getElementById('city').value = '';
+document.getElementById('freeText').value = '';
+clearBtn.classList.remove('confirm');
+clearBtn.textContent = '入力を全部消す';
+copyStatus.textContent = '入力を全部消しました。';
+build();
+if (clearTimer) clearTimeout(clearTimer);
+} else {
+clearBtn.classList.add('confirm');
+clearBtn.textContent = '本当に全部消しますか？';
+copyStatus.textContent = '';
+clearTimer = setTimeout(function () {
+clearBtn.classList.remove('confirm');
+clearBtn.textContent = '入力を全部消す';
+}, 4000);
+}
+});
+})();
+</script>
+</body>
+</html>
