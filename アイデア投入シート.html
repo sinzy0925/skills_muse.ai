@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>アイデア投入シート</title>
+    <style>
+      :root {
+        --bg: #f4f6f8;
+        --surface: #ffffff;
+        --surface-2: #eef1f5;
+        --ink: #1c2530;
+        --ink-soft: #4c5a68;
+        --line: #d3dae2;
+        --accent: #0f6f5c;
+        --accent-ink: #ffffff;
+        --accent-soft: #e2f2ec;
+        --warn-bg: #fdf3e3;
+        --warn-line: #e5c07a;
+        --warn-ink: #6b4d12;
+        --danger: #b3352b;
+        --focus: #1a73e8;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12181f;
+          --surface: #1c242e;
+          --surface-2: #242f3b;
+          --ink: #e8edf2;
+          --ink-soft: #a7b4c2;
+          --line: #37434f;
+          --accent: #2ea88a;
+          --accent-ink: #0b2019;
+          --accent-soft: #173a30;
+          --warn-bg: #3a2f18;
+          --warn-line: #8a6d2f;
+          --warn-ink: #f0d9a0;
+          --danger: #e0705f;
+          --focus: #6ea8ff;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+      h1 {
+        font-size: 1.7rem;
+        line-height: 1.35;
+        margin: 4px 0 8px;
+        letter-spacing: 0.01em;
+      }
+      .subtitle {
+        margin: 0 0 18px;
+        color: var(--ink-soft);
+        font-size: 1rem;
+      }
+      .notice {
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-line);
+        color: var(--warn-ink);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        margin: 0 0 20px;
+        font-size: 0.95rem;
+      }
+      .notice strong { font-weight: 700; }
+      .progress-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        margin-bottom: 20px;
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+        margin-bottom: 8px;
+      }
+      .progress-label output { font-weight: 700; color: var(--ink); }
+      .progress-track {
+        height: 10px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 999px;
+        transition: width 0.25s ease;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .progress-fill { transition: none; }
+      }
+      section.card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 16px 20px;
+        margin-bottom: 16px;
+      }
+      section.card h2 {
+        font-size: 1.1rem;
+        line-height: 1.45;
+        margin: 0 0 4px;
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+      }
+      .step-num {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.7em;
+        height: 1.7em;
+        border-radius: 50%;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 700;
+        transform: translateY(0.15em);
+      }
+      .hint {
+        margin: 0 0 12px;
+        color: var(--ink-soft);
+        font-size: 0.9rem;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+      .chip {
+        appearance: none;
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 10px 18px;
+        min-height: 48px;
+        font-size: 1rem;
+        font-family: inherit;
+        line-height: 1.3;
+        cursor: pointer;
+        text-align: left;
+      }
+      .chip:hover { border-color: var(--accent); }
+      .chip[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+        font-weight: 700;
+      }
+      .chip:focus-visible, button:focus-visible, textarea:focus-visible, a:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      textarea {
+        width: 100%;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 1rem;
+        line-height: 1.7;
+        padding: 12px 14px;
+        min-height: 56px;
+        resize: vertical;
+      }
+      textarea::placeholder { color: var(--ink-soft); }
+      textarea.large { min-height: 130px; }
+      .sub-label {
+        display: block;
+        margin: 14px 0 6px;
+        font-size: 0.9rem;
+        color: var(--ink-soft);
+      }
+      .preview-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px 16px 20px;
+        margin-bottom: 16px;
+      }
+      .preview-card h2 { font-size: 1.1rem; margin: 0 0 4px; }
+      #preview {
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 0.92rem;
+        line-height: 1.75;
+        margin: 12px 0 0;
+        max-height: 480px;
+        overflow-y: auto;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .btn {
+        appearance: none;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 1.05rem;
+        cursor: pointer;
+        min-height: 56px;
+        padding: 12px 20px;
+        line-height: 1.4;
+      }
+      .btn-main {
+        background: var(--accent);
+        border: 2px solid var(--accent);
+        color: var(--accent-ink);
+        font-weight: 700;
+        font-size: 1.15rem;
+      }
+      .btn-sub {
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        color: var(--ink);
+      }
+      .btn-clear {
+        background: transparent;
+        border: 1.5px solid transparent;
+        color: var(--danger);
+        font-size: 0.95rem;
+        min-height: 48px;
+      }
+      .status {
+        margin: 14px 0 0;
+        font-size: 0.95rem;
+        min-height: 1.6em;
+      }
+      .status.ok { color: var(--accent); font-weight: 700; }
+      .fallback-link {
+        display: none;
+        margin-top: 10px;
+        background: var(--accent-soft);
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .fallback-link.show { display: block; }
+      .fallback-link a {
+        color: var(--accent);
+        font-weight: 700;
+        display: inline-block;
+        min-height: 36px;
+        line-height: 36px;
+      }
+      /* 確認ダイアログ（ページ内） */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 50;
+      }
+      .overlay.show { display: flex; }
+      .dialog {
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: var(--radius);
+        padding: 22px 20px;
+        max-width: 420px;
+        width: 100%;
+      }
+      .dialog h2 { font-size: 1.1rem; margin: 0 0 8px; }
+      .dialog p { margin: 0 0 18px; color: var(--ink-soft); font-size: 0.95rem; }
+      .dialog-actions { display: flex; flex-direction: column; gap: 10px; }
+      .btn-danger {
+        background: var(--danger);
+        border: 2px solid var(--danger);
+        color: #fff;
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) {
+        .btn-danger { color: #1c0f0d; }
+      }
+      @media (min-width: 640px) {
+        .wrap { padding: 32px 24px 64px; }
+        section.card, .preview-card { padding: 22px 24px 24px; }
+        .dialog-actions { flex-direction: row; }
+        .dialog-actions .btn { flex: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>アイデア投入シート</h1>
+      <p class="subtitle">「こんなことを考えた」「やってみたい」を整理して、思想型AIの考え方で提案してもらうためのシートです。選んだり書いたりすると、下に相談文が組み上がります。</p>
+
+      <p class="notice"><strong>個人情報は入れないでください。</strong>氏名・住所・口座番号・保険証番号などは書かないでください。入力内容は保存されません。このページを閉じると消えます。</p>
+
+      <div class="progress-box" aria-label="入力の進み具合">
+        <div class="progress-label"><span>入力の進み具合</span><output id="progressText">0 / 7 項目</output></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <!-- 1 -->
+      <section class="card" data-section="idea">
+        <h2><span class="step-num">1</span>こんなことを考えた／やってみたいこと</h2>
+        <p class="hint">思いついたままの言葉で大丈夫です。短くても、途中まででも構いません。</p>
+        <textarea id="ideaText" class="large" placeholder="例：介護の相談をもっと気軽にできる仕組みを作りたい／毎朝のチェックを自動化したい"></textarea>
+      </section>
+
+      <!-- 2 -->
+      <section class="card" data-section="who">
+        <h2><span class="step-num">2</span>誰のためか</h2>
+        <p class="hint">あてはまるものをすべて選んでください（複数えらべます）。</p>
+        <div class="chips" data-chips="who">
+          <button type="button" class="chip" aria-pressed="false">自分</button>
+          <button type="button" class="chip" aria-pressed="false">家族</button>
+          <button type="button" class="chip" aria-pressed="false">知り合い・教室などの相手</button>
+          <button type="button" class="chip" aria-pressed="false">同じ困りごとの人たち</button>
+          <button type="button" class="chip" aria-pressed="false">仕事の相手</button>
+          <button type="button" class="chip" aria-pressed="false">まだ決めていない</button>
+          <button type="button" class="chip" aria-pressed="false">分からない</button>
+        </div>
+        <label class="sub-label" for="whoText">補足があれば（任意）</label>
+        <textarea id="whoText" placeholder="例：介護で困っている家族を持つ人"></textarea>
+      </section>
+
+      <!-- 3 -->
+      <section class="card" data-section="problem">
+        <h2><span class="step-num">3</span>その人の困りごと</h2>
+        <p class="hint">その人は、いま何に困っていますか。分からなければ空欄のままで大丈夫です。</p>
+        <textarea id="problemText" class="large" placeholder="例：何を聞けばいいか分からず、誰にも相談できない"></textarea>
+      </section>
+
+      <!-- 4 -->
+      <section class="card" data-section="materials">
+        <h2><span class="step-num">4</span>すでに持っている材料</h2>
+        <p class="hint">使えそうなものをすべて選んでください（複数えらべます）。</p>
+        <div class="chips" data-chips="materials">
+          <button type="button" class="chip" aria-pressed="false">作ったスキル</button>
+          <button type="button" class="chip" aria-pressed="false">作ったスペース</button>
+          <button type="button" class="chip" aria-pressed="false">データ・資料</button>
+          <button type="button" class="chip" aria-pressed="false">経験・知識</button>
+          <button type="button" class="chip" aria-pressed="false">発信先（SNSなど）</button>
+          <button type="button" class="chip" aria-pressed="false">協力してくれる人</button>
+          <button type="button" class="chip" aria-pressed="false">特になし</button>
+          <button type="button" class="chip" aria-pressed="false">分からない</button>
+        </div>
+        <label class="sub-label" for="materialsText">補足があれば（任意）</label>
+        <textarea id="materialsText" placeholder="例：介護の事前質問シートと相談スキルがすでにある"></textarea>
+      </section>
+
+      <!-- 5 -->
+      <section class="card" data-section="limits">
+        <h2><span class="step-num">5</span>制約</h2>
+        <p class="hint">気になる条件をすべて選んでください（複数えらべます）。</p>
+        <div class="chips" data-chips="limits">
+          <button type="button" class="chip" aria-pressed="false">お金はかけたくない</button>
+          <button type="button" class="chip" aria-pressed="false">時間はあまりない</button>
+          <button type="button" class="chip" aria-pressed="false">技術的にできるか不安</button>
+          <button type="button" class="chip" aria-pressed="false">個人情報を扱う</button>
+          <button type="button" class="chip" aria-pressed="false">続けられるか不安</button>
+          <button type="button" class="chip" aria-pressed="false">特になし</button>
+          <button type="button" class="chip" aria-pressed="false">分からない</button>
+        </div>
+        <label class="sub-label" for="limitsText">補足があれば（任意）</label>
+        <textarea id="limitsText" placeholder="例：1日に使える時間は30分くらい"></textarea>
+      </section>
+
+      <!-- 6 -->
+      <section class="card" data-section="success">
+        <h2><span class="step-num">6</span>どうなったら成功か</h2>
+        <p class="hint">あてはまるものをすべて選んでください（複数えらべます）。</p>
+        <div class="chips" data-chips="success">
+          <button type="button" class="chip" aria-pressed="false">自分が楽になる</button>
+          <button type="button" class="chip" aria-pressed="false">相手が喜ぶ・助かる</button>
+          <button type="button" class="chip" aria-pressed="false">多くの人に使ってもらえる</button>
+          <button type="button" class="chip" aria-pressed="false">お金になる</button>
+          <button type="button" class="chip" aria-pressed="false">学びになる</button>
+          <button type="button" class="chip" aria-pressed="false">まだ分からない</button>
+        </div>
+        <label class="sub-label" for="successText">補足があれば（任意）</label>
+        <textarea id="successText" placeholder="例：まず1人に使ってもらえたら成功"></textarea>
+      </section>
+
+      <!-- 7 -->
+      <section class="card" data-section="free">
+        <h2><span class="step-num">7</span>自由記入</h2>
+        <p class="hint">上の項目に入らなかったことを、自由に書いてください（任意）。</p>
+        <textarea id="freeText" class="large" placeholder="例：できれば他の人にも配れる形にしたい"></textarea>
+      </section>
+
+      <!-- 生成文 -->
+      <div class="preview-card">
+        <h2>生成される相談文</h2>
+        <p class="hint">入力に合わせて自動で組み上がります。ボタンでコピーして、Museのチャットに貼り付けてください。</p>
+        <pre id="preview" aria-live="polite"></pre>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-main" id="copyAndOpen">コピーして、チャットを開く</button>
+        <button type="button" class="btn btn-sub" id="copyOnly">文章だけコピーする</button>
+        <button type="button" class="btn btn-clear" id="clearAll">入力を全消去する</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <div class="fallback-link" id="fallbackLink">
+        <p style="margin:0 0 4px;">新しいタブが自動で開かなかった場合は、こちらから開いてください。開いたチャットに、コピーした文章を貼り付けてください。</p>
+        <a href="https://muse.ai/" target="_blank" rel="noopener">チャットを開く（muse.ai）</a>
+      </div>
+    </main>
+
+    <!-- 全消去の確認 -->
+    <div class="overlay" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="dialog">
+        <h2 id="confirmTitle">入力を全消去しますか</h2>
+        <p>選んだものと書いた文章が、すべて消えます。元に戻せません。</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-danger" id="confirmClear">消去する</button>
+          <button type="button" class="btn btn-sub" id="cancelClear">やめる</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var CHAT_URL = "https://muse.ai/";
+
+        var els = {
+          idea: document.getElementById("ideaText"),
+          whoText: document.getElementById("whoText"),
+          problem: document.getElementById("problemText"),
+          materialsText: document.getElementById("materialsText"),
+          limitsText: document.getElementById("limitsText"),
+          successText: document.getElementById("successText"),
+          free: document.getElementById("freeText"),
+          preview: document.getElementById("preview"),
+          status: document.getElementById("status"),
+          fallback: document.getElementById("fallbackLink"),
+          progressFill: document.getElementById("progressFill"),
+          progressText: document.getElementById("progressText"),
+          overlay: document.getElementById("confirmOverlay")
+        };
+
+        function selectedChips(name) {
+          var group = document.querySelector('[data-chips="' + name + '"]');
+          var out = [];
+          if (!group) return out;
+          var chips = group.querySelectorAll('.chip[aria-pressed="true"]');
+          for (var i = 0; i < chips.length; i++) out.push(chips[i].textContent.trim());
+          return out;
+        }
+
+        function trim(v) { return (v || "").replace(/\s+$/g, "").replace(/^\s+/g, ""); }
+
+        function chipLine(name, freeText) {
+          var picks = selectedChips(name);
+          var text = picks.length ? picks.join("、") : "不明";
+          var extra = trim(freeText);
+          if (extra) text += "（補足：" + extra + "）";
+          return text;
+        }
+
+        function buildText() {
+          var lines = [];
+          lines.push("アイデア提案AI（思想型AIの考え方で）として、アイデアを提案に育ててください。");
+          lines.push("");
+          lines.push("■考えたこと／やってみたいこと：" + (trim(els.idea.value) || "不明"));
+          lines.push("■誰のためか：" + chipLine("who", els.whoText.value));
+          lines.push("■その人の困りごと：" + (trim(els.problem.value) || "不明"));
+          lines.push("■すでに持っている材料：" + chipLine("materials", els.materialsText.value));
+          lines.push("■制約：" + chipLine("limits", els.limitsText.value));
+          lines.push("■どうなったら成功か：" + chipLine("success", els.successText.value));
+          var free = trim(els.free.value);
+          if (free) lines.push("■自由記入：" + free);
+          lines.push("");
+          lines.push("足りない情報は、一度に最大3つまで質問してください。「分からない」「だいたい」でも答えられる聞き方にしてください。氏名・住所・口座番号・保険証番号などの個人情報は求めないでください。");
+          lines.push("提案では、次の順で示してください。");
+          lines.push("1. アイデアの言い換え（困りごとと、誰のためか）");
+          lines.push("2. システム型か、思想型か（両方ならハイブリッドの設計）");
+          lines.push("3. 戦略（誰の、どの成果のためか。何をしないか）");
+          lines.push("4. 心理学（使う人の不安と、安心のさせ方）");
+          lines.push("5. 人格（迷ったときの優先順位と、避ける失敗）");
+          lines.push("6. 際立つ一点（他と違うのはどこか）");
+          lines.push("7. 情報純度と安全（出典、個人情報、確認ゲート、戻し方）");
+          lines.push("8. 導線（どうやって人に届け、使ってもらうか）");
+          lines.push("9. 最小実験（まず何を作れば確かめられるか）");
+          lines.push("10. やらないこと・割り引く点");
+          lines.push("最後に、次の一手を1つだけ示してください。アイデアを褒めるだけにせず、筋が悪い部分は理由と代替案を添えてください。");
+          return lines.join("\n");
+        }
+
+        function sectionFilled(name) {
+          switch (name) {
+            case "idea": return !!trim(els.idea.value);
+            case "who": return selectedChips("who").length > 0 || !!trim(els.whoText.value);
+            case "problem": return !!trim(els.problem.value);
+            case "materials": return selectedChips("materials").length > 0 || !!trim(els.materialsText.value);
+            case "limits": return selectedChips("limits").length > 0 || !!trim(els.limitsText.value);
+            case "success": return selectedChips("success").length > 0 || !!trim(els.successText.value);
+            case "free": return !!trim(els.free.value);
+          }
+          return false;
+        }
+
+        function refresh() {
+          els.preview.textContent = buildText();
+          var names = ["idea", "who", "problem", "materials", "limits", "success", "free"];
+          var done = 0;
+          for (var i = 0; i < names.length; i++) if (sectionFilled(names[i])) done++;
+          els.progressText.textContent = done + " / 7 項目";
+          els.progressFill.style.width = Math.round((done / 7) * 100) + "%";
+        }
+
+        function setStatus(msg, ok) {
+          els.status.textContent = msg;
+          els.status.className = "status" + (ok ? " ok" : "");
+        }
+
+        /* 同期コピー：ユーザー操作の文脈を保つため、まずこの方式でコピーする */
+        function copySync(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "0";
+          ta.style.left = "0";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        function copyAsyncFallback(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+          }
+          return Promise.resolve(false);
+        }
+
+        function openChat() {
+          var w = null;
+          try { w = window.open(CHAT_URL, "_blank"); } catch (e) { w = null; }
+          if (w) return true;
+          /* window.open がブロックされた場合はアンカークリックで試す */
+          try {
+            var a = document.createElement("a");
+            a.href = CHAT_URL;
+            a.target = "_blank";
+            a.rel = "noopener";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        document.getElementById("copyAndOpen").addEventListener("click", function () {
+          var text = buildText();
+          var copied = copySync(text);
+          var opened = openChat();
+          if (!copied) {
+            copyAsyncFallback(text).then(function (ok2) {
+              if (ok2) {
+                setStatus("コピーしました。開いたチャットに貼り付けてください。", true);
+              } else {
+                setStatus("コピーできませんでした。下の「生成される相談文」を長押し（または選択）してコピーしてください。", false);
+              }
+            });
+          } else {
+            setStatus("コピーしました。開いたチャットに貼り付けてください。", true);
+          }
+          if (!opened) {
+            els.fallback.classList.add("show");
+            setStatus("コピーしました。新しいタブが開かなかったので、下のリンクからチャットを開いて貼り付けてください。", copied);
+          }
+        });
+
+        document.getElementById("copyOnly").addEventListener("click", function () {
+          var text = buildText();
+          var copied = copySync(text);
+          if (copied) {
+            setStatus("文章をコピーしました。", true);
+          } else {
+            copyAsyncFallback(text).then(function (ok2) {
+              if (ok2) setStatus("文章をコピーしました。", true);
+              else setStatus("コピーできませんでした。下の「生成される相談文」を長押し（または選択）してコピーしてください。", false);
+            });
+          }
+        });
+
+        /* 全消去：ページ内ダイアログで確認する */
+        var clearBtn = document.getElementById("clearAll");
+        clearBtn.addEventListener("click", function () {
+          els.overlay.classList.add("show");
+        });
+        document.getElementById("cancelClear").addEventListener("click", function () {
+          els.overlay.classList.remove("show");
+          clearBtn.focus();
+        });
+        els.overlay.addEventListener("click", function (ev) {
+          if (ev.target === els.overlay) els.overlay.classList.remove("show");
+        });
+        document.getElementById("confirmClear").addEventListener("click", function () {
+          var chips = document.querySelectorAll('.chip[aria-pressed="true"]');
+          for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+          var fields = [els.idea, els.whoText, els.problem, els.materialsText, els.limitsText, els.successText, els.free];
+          for (var j = 0; j < fields.length; j++) fields[j].value = "";
+          els.fallback.classList.remove("show");
+          els.overlay.classList.remove("show");
+          refresh();
+          setStatus("入力を全消去しました。", true);
+          clearBtn.focus();
+        });
+
+        /* チップの切り替え */
+        var allChips = document.querySelectorAll(".chip");
+        for (var c = 0; c < allChips.length; c++) {
+          allChips[c].addEventListener("click", function () {
+            var pressed = this.getAttribute("aria-pressed") === "true";
+            this.setAttribute("aria-pressed", pressed ? "false" : "true");
+            refresh();
+          });
+        }
+
+        /* テキスト入力でプレビュー更新 */
+        var textareas = document.querySelectorAll("textarea");
+        for (var t = 0; t < textareas.length; t++) {
+          textareas[t].addEventListener("input", refresh);
+        }
+
+        refresh();
+      })();
+    </script>
+  </body>
+</html>
