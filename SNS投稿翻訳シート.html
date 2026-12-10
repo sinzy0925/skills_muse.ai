@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>SNS投稿翻訳シート</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #eef0f3;
+        --surface: #ffffff;
+        --surface-2: #f6f7f9;
+        --ink: #171a21;
+        --ink-soft: #4c5261;
+        --ink-faint: #7c8494;
+        --line: #d8dce3;
+        --accent: #0f766e;
+        --accent-ink: #ffffff;
+        --accent-soft: #e0f2f0;
+        --threads: #171a21;
+        --instagram: #c13584;
+        --x: #171a21;
+        --warn-bg: #fdf3e3;
+        --warn-ink: #7a4b12;
+        --ok: #0f766e;
+        --radius: 14px;
+        --shadow: 0 1px 2px rgba(23, 26, 33, .05), 0 8px 24px rgba(23, 26, 33, .06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101216;
+          --surface: #1a1d23;
+          --surface-2: #22262e;
+          --ink: #eef0f4;
+          --ink-soft: #b6bcc8;
+          --ink-faint: #8a919f;
+          --line: #333842;
+          --accent: #2dd4bf;
+          --accent-ink: #06231f;
+          --accent-soft: #123a35;
+          --threads: #eef0f4;
+          --x: #eef0f4;
+          --warn-bg: #3a2c14;
+          --warn-ink: #f0c98a;
+          --ok: #2dd4bf;
+          --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px rgba(0, 0, 0, .3);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 20px 16px 48px;
+      }
+
+      /* ---------- intro ---------- */
+      .intro { margin: 4px 0 22px; }
+      .intro h1 {
+        font-size: 1.55rem;
+        font-weight: 900;
+        line-height: 1.35;
+        margin: 0 0 8px;
+        letter-spacing: .01em;
+      }
+      .intro p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+      }
+      .flow span {
+        font-size: .78rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 11px;
+      }
+      .flow span b { color: var(--accent); font-family: "IBM Plex Mono", monospace; margin-right: 4px; }
+
+      /* ---------- sections ---------- */
+      section.card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px 16px 20px;
+        margin-bottom: 14px;
+      }
+      .card-head {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .card-head .num {
+        font-family: "IBM Plex Mono", monospace;
+        font-weight: 600;
+        font-size: .8rem;
+        color: var(--accent-ink);
+        background: var(--accent);
+        border-radius: 6px;
+        padding: 1px 7px;
+        flex: none;
+        transform: translateY(-1px);
+      }
+      .card-head h2 {
+        font-size: 1.05rem;
+        font-weight: 900;
+        margin: 0;
+      }
+      .card-head .req {
+        font-size: .72rem;
+        font-weight: 700;
+        color: var(--warn-ink);
+        background: var(--warn-bg);
+        border-radius: 999px;
+        padding: 2px 9px;
+        margin-left: auto;
+        flex: none;
+      }
+      .hint { color: var(--ink-faint); font-size: .85rem; margin: 0 0 12px; }
+
+      label.field-label {
+        display: block;
+        font-size: .85rem;
+        font-weight: 700;
+        margin: 14px 0 6px;
+      }
+      label.field-label:first-of-type { margin-top: 4px; }
+      input[type="text"], input[type="url"], textarea {
+        width: 100%;
+        font: inherit;
+        font-size: 1rem;
+        color: var(--ink);
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 11px 12px;
+        min-height: 48px;
+      }
+      textarea { resize: vertical; line-height: 1.6; }
+      input:focus, textarea:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+        border-color: transparent;
+      }
+      ::placeholder { color: var(--ink-faint); }
+
+      /* ---------- choice chips ---------- */
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface-2);
+        color: var(--ink);
+        font: inherit;
+        font-size: .95rem;
+        font-weight: 700;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .chip .dot {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: var(--ink-faint);
+        flex: none;
+      }
+      .chip[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--ink);
+      }
+      .chip[aria-pressed="true"] .dot { background: var(--accent); }
+      .chip[data-platform="threads"][aria-pressed="true"] { border-color: var(--threads); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--threads); }
+      .chip[data-platform="threads"][aria-pressed="true"] .dot { background: var(--threads); }
+      .chip[data-platform="instagram"][aria-pressed="true"] { border-color: var(--instagram); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--instagram); }
+      .chip[data-platform="instagram"][aria-pressed="true"] .dot { background: var(--instagram); }
+      .chip[data-platform="x"][aria-pressed="true"] { border-color: var(--x); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--x); }
+      .chip[data-platform="x"][aria-pressed="true"] .dot { background: var(--x); }
+      .chip-sub { display: block; font-size: .78rem; font-weight: 500; color: var(--ink-faint); margin-top: 6px; }
+
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+      .sub-label { font-size: .85rem; font-weight: 700; margin: 4px 0 8px; }
+
+      /* ---------- output ---------- */
+      .output-card {
+        background: var(--surface);
+        border: 2px solid var(--accent);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px 16px 20px;
+        margin-top: 22px;
+      }
+      .output-card h2 { font-size: 1.05rem; font-weight: 900; margin: 0 0 4px; }
+      .output-card .hint { margin-bottom: 10px; }
+      #preview {
+        width: 100%;
+        font-family: "Zen Kaku Gothic New", sans-serif;
+        font-size: .92rem;
+        line-height: 1.7;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px;
+        min-height: 260px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        margin: 0;
+      }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .btn-copy {
+        flex: 1 1 220px;
+        min-height: 52px;
+        border: none;
+        border-radius: 12px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font: inherit;
+        font-size: 1.02rem;
+        font-weight: 900;
+        cursor: pointer;
+        padding: 12px 18px;
+      }
+      .btn-copy:active { transform: scale(.99); }
+      .btn-clear {
+        min-height: 52px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: transparent;
+        color: var(--ink-soft);
+        font: inherit;
+        font-size: .95rem;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 12px 18px;
+      }
+      .copy-status {
+        min-height: 1.5em;
+        margin: 10px 0 0;
+        font-size: .9rem;
+        font-weight: 700;
+        color: var(--ok);
+      }
+      .missing {
+        margin: 10px 0 0;
+        font-size: .88rem;
+        color: var(--warn-ink);
+        background: var(--warn-bg);
+        border-radius: 10px;
+        padding: 9px 12px;
+        display: none;
+      }
+      .missing.show { display: block; }
+
+      footer.note {
+        margin-top: 26px;
+        color: var(--ink-faint);
+        font-size: .82rem;
+        line-height: 1.7;
+      }
+      footer.note p { margin: 0 0 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <div class="intro">
+        <h1>投稿を、媒体ごとに<br />作り替えるためのシート</h1>
+        <p>Threadsで見られた投稿も、そのままInstagramやXに出すと埋もれます。下の項目を埋めると相談文が組み上がるので、コピーしてチャットに貼ってください。媒体ごとの作り替えと投稿は、スキルが引き受けます。</p>
+        <div class="flow" aria-hidden="true">
+          <span><b>1</b>元投稿を書く</span>
+          <span><b>2</b>投稿先と目的を選ぶ</span>
+          <span><b>3</b>コピーしてチャットへ</span>
+        </div>
+      </div>
+
+      <!-- 1. 元投稿 -->
+      <section class="card" aria-labelledby="h-source">
+        <div class="card-head">
+          <span class="num">01</span>
+          <h2 id="h-source">元投稿</h2>
+          <span class="req">どちらか必須</span>
+        </div>
+        <p class="hint">すでに投稿したものはURLを、これから投稿するものは内容をそのまま書いてください。両方あっても構いません。</p>
+
+        <label class="field-label" for="src-url">元投稿のURL</label>
+        <input type="url" id="src-url" inputmode="url" placeholder="https://www.threads.com/…" autocomplete="off" />
+
+        <label class="field-label" for="src-text">投稿の内容</label>
+        <textarea id="src-text" rows="5" placeholder="投稿したい文章、または元投稿の文章をここに貼ってください"></textarea>
+      </section>
+
+      <!-- 2. 投稿先 -->
+      <section class="card" aria-labelledby="h-platform">
+        <div class="card-head">
+          <span class="num">02</span>
+          <h2 id="h-platform">投稿先</h2>
+          <span class="req">1つ以上</span>
+        </div>
+        <p class="hint">作り替えたい媒体を選んでください。複数選べます。媒体ごとに文面と画像の作り方が変わります。</p>
+        <div class="chips" id="platform-chips" role="group" aria-label="投稿先">
+          <button type="button" class="chip" data-platform="threads" data-value="Threads" aria-pressed="false"><span class="dot"></span>Threads</button>
+          <button type="button" class="chip" data-platform="instagram" data-value="Instagram" aria-pressed="false"><span class="dot"></span>Instagram</button>
+          <button type="button" class="chip" data-platform="x" data-value="X" aria-pressed="false"><span class="dot"></span>X</button>
+        </div>
+        <span class="chip-sub">Threads＝困りごとや数字から始める文章＋画像／Instagram＝カルーセル1枚目が題名／X＝短い結論＋画像、URLは返信へ</span>
+      </section>
+
+      <!-- 3. 目的 -->
+      <section class="card" aria-labelledby="h-goal">
+        <div class="card-head">
+          <span class="num">03</span>
+          <h2 id="h-goal">目的</h2>
+        </div>
+        <p class="hint">この投稿で一番ほしい結果を1つ選んでください。</p>
+        <div class="chips" id="goal-chips" role="group" aria-label="目的">
+          <button type="button" class="chip" data-value="多くの人に見てもらう" aria-pressed="false"><span class="dot"></span>見てもらう</button>
+          <button type="button" class="chip" data-value="実際に使ってもらう（インストール・申し込みなど）" aria-pressed="false"><span class="dot"></span>使ってもらう</button>
+          <button type="button" class="chip" data-value="プロフィールへ誘導する" aria-pressed="false"><span class="dot"></span>プロフィールへ誘導する</button>
+        </div>
+      </section>
+
+      <!-- 4. 一番強い数字 -->
+      <section class="card" aria-labelledby="h-number">
+        <div class="card-head">
+          <span class="num">04</span>
+          <h2 id="h-number">一番強い数字・実績</h2>
+        </div>
+        <p class="hint">投稿の入口になる数字です。例：「4分10秒→15秒（約17倍）」「閲覧1万回」。根拠のあるものだけ書いてください。なければ空欄で構いません。</p>
+        <input type="text" id="strong-number" placeholder="例：登録作業が4分10秒→15秒" autocomplete="off" />
+      </section>
+
+      <!-- 5. 画像と誘導先 -->
+      <section class="card" aria-labelledby="h-image">
+        <div class="card-head">
+          <span class="num">05</span>
+          <h2 id="h-image">画像と誘導先</h2>
+        </div>
+        <div class="two-col">
+          <div>
+            <p class="sub-label">画像の雰囲気</p>
+            <div class="chips" id="image-chips" role="group" aria-label="画像の雰囲気">
+              <button type="button" class="chip" data-value="かっこいい系（暗め・発光感）" aria-pressed="false"><span class="dot"></span>かっこいい系</button>
+              <button type="button" class="chip" data-value="明るい系" aria-pressed="false"><span class="dot"></span>明るい系</button>
+              <button type="button" class="chip" data-value="シンプル系" aria-pressed="false"><span class="dot"></span>シンプル系</button>
+              <button type="button" class="chip" data-value="おまかせ" aria-pressed="true"><span class="dot"></span>おまかせ</button>
+            </div>
+            <p class="sub-label" style="margin-top:16px;">画像への名前入れ</p>
+            <div class="chips" id="name-chips" role="group" aria-label="画像への名前入れ">
+              <button type="button" class="chip" data-value="名前は入れない" aria-pressed="true"><span class="dot"></span>入れない</button>
+              <button type="button" class="chip" data-value="名前（タロ.AI）を入れる" aria-pressed="false"><span class="dot"></span>入れる</button>
+            </div>
+          </div>
+          <div>
+            <p class="sub-label">読んだ人をどこへ</p>
+            <div class="chips" id="cta-chips" role="group" aria-label="誘導先">
+              <button type="button" class="chip" data-value="プロフィール" aria-pressed="false"><span class="dot"></span>プロフィール</button>
+              <button type="button" class="chip" data-value="URL（本文または返信に置く）" aria-pressed="false"><span class="dot"></span>URL</button>
+              <button type="button" class="chip" data-value="返信（続きやリンクを返信に置く）" aria-pressed="false"><span class="dot"></span>返信</button>
+              <button type="button" class="chip" data-value="誘導なし（投稿だけで完結）" aria-pressed="false"><span class="dot"></span>誘導なし</button>
+            </div>
+            <label class="field-label" for="cta-url">誘導先のURL（URLを選んだとき）</label>
+            <input type="url" id="cta-url" inputmode="url" placeholder="https://…" autocomplete="off" />
+          </div>
+        </div>
+
+        <label class="field-label" for="free-note">自由記入</label>
+        <textarea id="free-note" rows="3" placeholder="例：専門用語は使わないで／前回の投稿はいいね1件だった など"></textarea>
+      </section>
+
+      <!-- 出力 -->
+      <div class="output-card" aria-labelledby="h-out">
+        <h2 id="h-out">相談文</h2>
+        <p class="hint">入力に合わせて自動で組み上がります。コピーして、チャットに貼って送ってください。</p>
+        <pre id="preview" aria-live="polite"></pre>
+        <p class="missing" id="missing-note"></p>
+        <div class="actions">
+          <button type="button" class="btn-copy" id="btn-copy">相談文をコピーする</button>
+          <button type="button" class="btn-clear" id="btn-clear">入力を全部消す</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </div>
+
+      <footer class="note">
+        <p>このシートは入力を保存しません。コピーした相談文をチャットに貼るまでが、このシートの仕事です。</p>
+        <p>投稿は、下書きと画像を確認してOKが出てから行われます。結果は1週間後に、元の投稿と比べて報告されます。</p>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+
+        var srcUrl = $("src-url"), srcText = $("src-text"),
+            strongNumber = $("strong-number"), ctaUrl = $("cta-url"),
+            freeNote = $("free-note"),
+            preview = $("preview"), missingNote = $("missing-note"),
+            copyStatus = $("copy-status");
+
+        // Single-select chip groups: store selected value per group.
+        function singleSelect(groupId, initial) {
+          var group = $(groupId);
+          var value = initial || "";
+          group.addEventListener("click", function (e) {
+            var btn = e.target.closest(".chip");
+            if (!btn) return;
+            var chips = group.querySelectorAll(".chip");
+            for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+            btn.setAttribute("aria-pressed", "true");
+            value = btn.getAttribute("data-value");
+            render();
+          });
+          return {
+            get: function () { return value; },
+            reset: function () {
+              value = initial || "";
+              var chips = group.querySelectorAll(".chip");
+              for (var i = 0; i < chips.length; i++) {
+                chips[i].setAttribute("aria-pressed", chips[i].getAttribute("data-value") === value ? "true" : "false");
+              }
+            }
+          };
+        }
+
+        // Multi-select for platforms.
+        var platformGroup = $("platform-chips");
+        platformGroup.addEventListener("click", function (e) {
+          var btn = e.target.closest(".chip");
+          if (!btn) return;
+          btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+          render();
+        });
+        function selectedPlatforms() {
+          var out = [];
+          var chips = platformGroup.querySelectorAll(".chip[aria-pressed='true']");
+          for (var i = 0; i < chips.length; i++) out.push(chips[i].getAttribute("data-value"));
+          return out;
+        }
+
+        var goal = singleSelect("goal-chips", "");
+        var imageStyle = singleSelect("image-chips", "おまかせ");
+        var nameIn = singleSelect("name-chips", "名前は入れない");
+        var cta = singleSelect("cta-chips", "");
+
+        function buildText() {
+          var lines = [];
+          lines.push("SNS投稿を、媒体ごとに作り替えて投稿してください。");
+          lines.push("");
+
+          var url = srcUrl.value.trim();
+          var text = srcText.value.trim();
+          lines.push("■元投稿");
+          if (url) lines.push("URL：" + url);
+          if (text) lines.push("内容：\n" + text);
+          if (!url && !text) lines.push("（まだ入力されていません）");
+          lines.push("");
+
+          var plats = selectedPlatforms();
+          lines.push("■投稿先：" + (plats.length ? plats.join("、") : "（未選択）"));
+          if (goal.get()) lines.push("■目的：" + goal.get());
+          if (strongNumber.value.trim()) lines.push("■一番強い数字・実績：" + strongNumber.value.trim());
+          lines.push("■画像の希望：" + imageStyle.get() + "／" + nameIn.get());
+          if (cta.get()) {
+            var ctaLine = "■誘導先：" + cta.get();
+            if (ctaUrl.value.trim()) ctaLine += "（" + ctaUrl.value.trim() + "）";
+            lines.push(ctaLine);
+          }
+          if (freeNote.value.trim()) {
+            lines.push("");
+            lines.push("■自由記入");
+            lines.push(freeNote.value.trim());
+          }
+          lines.push("");
+          lines.push("進め方のお願い：");
+          lines.push("・元投稿がある場合は読んで、反応が弱かった理由を診断してください");
+          lines.push("・媒体ごとに文面と画像を作り替え、下書きと画像を見せてください。私のOKが出てから投稿してください");
+          lines.push("・数字は根拠のあるものだけ使い、生成画像の文字誤りは投稿前に確認してください");
+          lines.push("・投稿後は読み返して、URLを報告してください");
+          return lines.join("\n");
+        }
+
+        function render() {
+          preview.textContent = buildText();
+          var missing = [];
+          if (!srcUrl.value.trim() && !srcText.value.trim()) missing.push("元投稿（URLか内容）");
+          if (!selectedPlatforms().length) missing.push("投稿先");
+          if (missing.length) {
+            missingNote.textContent = "まだ足りない項目：" + missing.join("、") + "。埋めると相談文が完成します（このままでもコピーはできます）。";
+            missingNote.classList.add("show");
+          } else {
+            missingNote.classList.remove("show");
+          }
+        }
+
+        [srcUrl, srcText, strongNumber, ctaUrl, freeNote].forEach(function (el) {
+          el.addEventListener("input", render);
+        });
+
+        $("btn-copy").addEventListener("click", function () {
+          var text = buildText();
+          function done() {
+            copyStatus.textContent = "コピーしました。チャットに貼って送ってください。";
+            setTimeout(function () { copyStatus.textContent = ""; }, 4000);
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); done(); }
+            catch (e) { copyStatus.textContent = "コピーできませんでした。相談文を長押しで選択してコピーしてください。"; }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, fallback);
+          } else {
+            fallback();
+          }
+        });
+
+        $("btn-clear").addEventListener("click", function () {
+          srcUrl.value = ""; srcText.value = "";
+          strongNumber.value = ""; ctaUrl.value = ""; freeNote.value = "";
+          var chips = platformGroup.querySelectorAll(".chip");
+          for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+          goal = singleSelectReset(goal);
+          imageStyle.reset(); nameIn.reset();
+          cta = singleSelectReset(cta);
+          copyStatus.textContent = "";
+          render();
+        });
+        // goal/cta groups have no default selection; reset by clearing presses.
+        function singleSelectReset(sel) { sel.reset(); return sel; }
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
