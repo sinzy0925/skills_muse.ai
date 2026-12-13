@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>領収書整理シート</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #edf1ed;
+        --surface: #ffffff;
+        --surface-2: #f4f7f4;
+        --ink: #182420;
+        --ink-2: #4a5a52;
+        --ink-3: #71827a;
+        --line: #d6ded6;
+        --line-strong: #b9c8ba;
+        --green: #14684c;
+        --green-deep: #0d4f38;
+        --green-soft: #e2efe6;
+        --amber: #9a6206;
+        --amber-soft: #fdf0d5;
+        --red-ink: #8c2f22;
+        --radius: 14px;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --surface: #1a221e;
+          --surface-2: #212b26;
+          --ink: #e8efe9;
+          --ink-2: #b3c2b8;
+          --ink-3: #84968b;
+          --line: #2e3b34;
+          --line-strong: #41534a;
+          --green: #4cc38f;
+          --green-deep: #7ed7ae;
+          --green-soft: #1e3329;
+          --amber: #e8b34b;
+          --amber-soft: #3a2f14;
+          --red-ink: #f0937f;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px 56px; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 40px 0 8px; }
+      .hero-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .tag {
+        font-size: 12px; font-weight: 700; letter-spacing: .08em;
+        color: var(--green-deep); background: var(--green-soft);
+        border: 1px solid var(--line-strong);
+        padding: 4px 10px; border-radius: 999px;
+      }
+      .tag.plain { color: var(--ink-2); background: var(--surface); }
+      h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 900; line-height: 1.25; margin: 16px 0 10px; letter-spacing: .01em; }
+      .lead { font-size: 17px; color: var(--ink-2); margin: 0; max-width: 640px; }
+      .lead strong { color: var(--ink); }
+
+      .skillbar {
+        margin-top: 22px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 14px 16px;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      }
+      .skillbar .label { font-size: 12px; font-weight: 700; color: var(--ink-3); letter-spacing: .06em; white-space: nowrap; }
+      .skillname { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--green-deep); word-break: break-all; flex: 1; min-width: 200px; }
+      .copybtn {
+        font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+        color: #fff; background: var(--green); border: none; border-radius: 9px;
+        padding: 8px 16px; min-height: 40px;
+      }
+      @media (prefers-color-scheme: dark) { .copybtn { color: #0c1a13; } }
+      .copybtn:active { transform: scale(.97); }
+      .copybtn.done { background: var(--green-deep); }
+
+      /* first-time setup */
+      .firsttime { margin-top: 22px; background: var(--surface); border: 2px solid var(--green); border-radius: var(--radius); padding: 18px; }
+      .firsttime h2 { font-size: 19px; font-weight: 900; margin: 0 0 6px; line-height: 1.4; }
+      .firsttime > p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+      .firsttime > p strong { color: var(--ink); }
+
+      /* ---------- flow ---------- */
+      .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0; margin: 26px 0 6px; }
+      .flow-step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 12px; }
+      .flow-step .no { font-family: var(--mono); font-size: 11px; font-weight: 600; color: var(--green); letter-spacing: .1em; }
+      .flow-step h3 { font-size: 15px; margin: 4px 0 4px; font-weight: 700; }
+      .flow-step p { font-size: 12.5px; color: var(--ink-2); margin: 0; line-height: 1.6; }
+      .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--green); font-weight: 900; padding: 0 6px; font-size: 18px; }
+      @media (max-width: 680px) {
+        .flow { grid-template-columns: 1fr; gap: 0; }
+        .flow-arrow { transform: rotate(90deg); padding: 4px 0; }
+      }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 44px; }
+      .sec-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 18px; }
+      .sec-head .num { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--green); }
+      .sec-head h2 { font-size: 21px; font-weight: 900; margin: 0; }
+      .sec-head .sub { margin-left: auto; font-size: 12.5px; color: var(--ink-3); text-align: right; }
+      @media (max-width: 560px) { .sec-head .sub { display: none; } }
+      p.body { margin: 0 0 14px; color: var(--ink-2); }
+      p.body strong, li strong { color: var(--ink); }
+
+      /* prepare */
+      .prep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      @media (max-width: 680px) { .prep { grid-template-columns: 1fr; } }
+      .prep-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+      .prep-item .icon { width: 38px; height: 38px; border-radius: 10px; background: var(--green-soft); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+      .prep-item .icon svg { width: 20px; height: 20px; stroke: var(--green-deep); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .prep-item h3 { font-size: 15px; margin: 0 0 6px; font-weight: 700; }
+      .prep-item p { font-size: 13.5px; color: var(--ink-2); margin: 0; line-height: 1.65; }
+      .prep-item code { font-family: var(--mono); font-size: 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+
+      /* steps */
+      .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+      .steps li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px dashed var(--line-strong); }
+      .steps li:last-child { border-bottom: none; }
+      .steps .n {
+        counter-increment: step; flex: none; width: 34px; height: 34px; border-radius: 50%;
+        background: var(--green); color: #fff; font-family: var(--mono); font-weight: 600; font-size: 15px;
+        display: flex; align-items: center; justify-content: center; margin-top: 2px;
+      }
+      @media (prefers-color-scheme: dark) { .steps .n { color: #0c1a13; } }
+      .steps .n::before { content: counter(step); }
+      .steps h3 { font-size: 16px; margin: 0 0 4px; font-weight: 700; }
+      .steps p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+      .steps code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--green-deep); }
+
+      /* prompt box */
+      .promptbox { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
+      .promptbox .pb-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface-2); border-bottom: 1px solid var(--line); padding: 10px 16px; }
+      .promptbox .pb-head span { font-size: 12.5px; font-weight: 700; color: var(--ink-2); letter-spacing: .04em; }
+      .promptbox pre { margin: 0; padding: 18px; font-family: "Noto Sans JP", sans-serif; font-size: 15.5px; line-height: 1.8; white-space: pre-wrap; word-break: break-word; }
+      .copybtn.small { min-height: 36px; padding: 6px 14px; font-size: 12.5px; }
+      .hint { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
+
+      /* ledger table */
+      .ledger { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .ledger table { width: 100%; border-collapse: collapse; font-size: 14px; }
+      .ledger th { background: var(--green); color: #fff; text-align: left; font-weight: 700; font-size: 13px; padding: 10px 12px; white-space: nowrap; }
+      @media (prefers-color-scheme: dark) { .ledger th { color: #0c1a13; } }
+      .ledger td { padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+      .ledger td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+      .ledger td.date { font-family: var(--mono); white-space: nowrap; font-size: 13px; }
+      .ledger td[data-col="ファイル"] { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+      .ledger .sample-note { font-size: 12px; color: var(--ink-3); padding: 10px 12px; background: var(--surface-2); border-top: 1px solid var(--line); }
+      @media (max-width: 680px) {
+        .ledger table, .ledger tbody, .ledger tr, .ledger td { display: block; width: 100%; }
+        .ledger thead { display: none; }
+        .ledger tr { padding: 10px 4px; border-top: 1px solid var(--line); }
+        .ledger tr:first-child { border-top: none; }
+        .ledger td { border-top: none; padding: 3px 12px; }
+        .ledger td.num { text-align: left; font-weight: 700; font-size: 16px; }
+        .ledger td::before { content: attr(data-col); display: inline-block; font-size: 11px; font-weight: 700; color: var(--ink-3); width: 74px; font-family: "Noto Sans JP", sans-serif; }
+        .ledger td.num::before, .ledger td.date::before { font-weight: 700; }
+      }
+      .colspec { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; margin-top: 16px; }
+      @media (max-width: 560px) { .colspec { grid-template-columns: 1fr; } }
+      .colspec div { font-size: 13.5px; color: var(--ink-2); display: flex; gap: 8px; }
+      .colspec b { color: var(--ink); font-family: var(--mono); font-size: 12.5px; background: var(--green-soft); border-radius: 5px; padding: 1px 7px; height: fit-content; white-space: nowrap; margin-top: 2px; }
+
+      /* notes */
+      .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 680px) { .notes { grid-template-columns: 1fr; } }
+      .note { border-radius: var(--radius); padding: 16px; border: 1px solid var(--line); background: var(--surface); }
+      .note.warn { background: var(--amber-soft); border-color: transparent; }
+      .note h3 { font-size: 14.5px; margin: 0 0 6px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+      .note h3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex: none; }
+      .note.warn h3 .dot { background: var(--amber); }
+      .note p { font-size: 13.5px; color: var(--ink-2); margin: 0; line-height: 1.7; }
+      .note.warn p { color: var(--ink); opacity: .85; }
+
+      /* checklist */
+      .check { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+      .check li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 16px; border-top: 1px solid var(--line); font-size: 14.5px; }
+      .check li:first-child { border-top: none; }
+      .check .box { flex: none; width: 20px; height: 20px; border: 2px solid var(--line-strong); border-radius: 5px; margin-top: 3px; }
+      .check li span small { display: block; color: var(--ink-3); font-size: 12.5px; }
+
+      footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 18px; font-size: 12.5px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      footer .mono { font-family: var(--mono); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="hero-top">
+          <span class="tag">配布用セット</span>
+          <span class="tag plain">スキルと一緒に使うシート</span>
+        </div>
+        <h1>領収書整理シート</h1>
+        <p class="lead">領収書のPDFや写真をフォルダに入れるだけ。あとはMuseに頼むと、<strong>日付・店名・金額・勘定科目を読み取って、スプレッドシートの台帳に1行ずつ追記</strong>してくれます。処理が終わったファイルは「処理済み」フォルダへ自動で移動します。</p>
+
+        <div class="skillbar">
+          <span class="label">使うスキル</span>
+          <span class="skillname" id="skillName">muse_receipt_pdf_to_sheets</span>
+          <button class="copybtn" type="button" data-copy="muse_receipt_pdf_to_sheets">名前をコピー</button>
+        </div>
+
+        <div class="firsttime">
+          <h2>初めて使う人は、初期設定が必要です</h2>
+          <p>ドライブのフォルダや台帳は、自分で用意しなくて大丈夫です。<strong>まずは、これをコピーして、自分のMuseのチャットに入れてください。</strong>接続の確認からフォルダ・台帳の準備まで、Museが進めてくれます。</p>
+          <div class="promptbox">
+            <div class="pb-head">
+              <span>初回セットアップの指示文（そのまま使えます）</span>
+              <button class="copybtn small" type="button" data-copy="muse_receipt_pdf_to_sheets スキルを初めて使います。
+Googleドライブとスプレッドシートの接続確認から、
+実行前・実行後フォルダと台帳の準備までやって、
+実際に使うURL3つを教えてください">コピー</button>
+            </div>
+            <pre>muse_receipt_pdf_to_sheets スキルを初めて使います。
+Googleドライブとスプレッドシートの接続確認から、
+実行前・実行後フォルダと台帳の準備までやって、
+実際に使うURL3つを教えてください</pre>
+          </div>
+          <p class="hint">※ スキル本体のインストールが先に必要です。初期設定が終わったら、この下の流れで領収書整理が使えます。</p>
+        </div>
+      </header>
+
+      <div class="flow" aria-label="処理の流れ">
+        <div class="flow-step">
+          <div class="no">STEP 1</div>
+          <h3>受信箱に入れる</h3>
+          <p>領収書のPDF・画像をGoogleドライブの「受信箱」フォルダへ置く</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <div class="no">STEP 2</div>
+          <h3>Museが読み取る</h3>
+          <p>スキルが1枚ずつ開いて、日付・金額・店名などを抽出する</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <div class="no">STEP 3</div>
+          <h3>台帳に追記</h3>
+          <p>スプレッドシートの台帳シートに、1領収書＝1行で書き込む</p>
+        </div>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <div class="flow-step">
+          <div class="no">STEP 4</div>
+          <h3>処理済みへ移動</h3>
+          <p>書き終わったファイルは「処理済み」フォルダへ移り、二重登録を防ぐ</p>
+        </div>
+      </div>
+
+      <section>
+        <div class="sec-head"><span class="num">01</span><h2>準備するもの</h2><span class="sub">最初に1回だけ</span></div>
+        <div class="prep">
+          <div class="prep-item">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+            <h3>Googleドライブのフォルダ × 2</h3>
+            <p>「受信箱（実行前）」と「処理済み」の2つを作ります。名前は自分で分かるものでOKです。例：<code>領収書_受信箱</code>／<code>領収書_処理済み</code></p>
+          </div>
+          <div class="prep-item">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M4 14h16M9 4v16M15 4v16"/></svg></div>
+            <h3>スプレッドシートの台帳 × 1</h3>
+            <p>Googleスプレッドシートを1つ新規作成します。これが台帳になります。1行目の見出しはスキルが初回に用意します。</p>
+          </div>
+          <div class="prep-item">
+            <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <h3>Museとスキル</h3>
+            <p>このシートと一緒に配布されるスキル <code>muse_receipt_pdf_to_sheets</code> を、Museにインストールしておきます。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="num">02</span><h2>最初のセットアップ</h2><span class="sub">所要 約10分</span></div>
+        <ol class="steps">
+          <li>
+            <span class="n"></span>
+            <div>
+              <h3>フォルダを2つ作る</h3>
+              <p>Googleドライブで「受信箱」と「処理済み」のフォルダを作成します。スマホのスキャンアプリの保存先を受信箱にしておくと、撮るだけで溜まっていきます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="n"></span>
+            <div>
+              <h3>台帳スプレッドシートを作る</h3>
+              <p>空のスプレッドシートを1つ作り、名前を付けます。例：<code>領収書台帳</code>。中身は空のままで大丈夫です。</p>
+            </div>
+          </li>
+          <li>
+            <span class="n"></span>
+            <div>
+              <h3>Museに場所を教える</h3>
+              <p>Museに「受信箱フォルダ」「処理済みフォルダ」「台帳シート」の3つを伝えます（フォルダ名やシート名をそのまま貼るのが確実です）。スキルがその情報をもとに動きます。</p>
+            </div>
+          </li>
+          <li>
+            <span class="n"></span>
+            <div>
+              <h3>試しに1枚だけ入れて実行する</h3>
+              <p>受信箱に領収書を1枚だけ入れて、スキルを動かしてみます。台帳に1行増えて、ファイルが処理済みへ移れば成功です。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="num">03</span><h2>毎回の使い方</h2><span class="sub">頼むのは一言だけ</span></div>
+        <p class="body">領収書が溜まったら、受信箱フォルダに入れて、下の文をMuseに送るだけです。</p>
+        <div class="promptbox">
+          <div class="pb-head">
+            <span>Museへの指示文（そのまま使えます）</span>
+            <button class="copybtn small" type="button" data-copy="領収書整理して。受信箱フォルダの領収書を台帳に追記して、終わったものは処理済みフォルダへ移して。">コピー</button>
+          </div>
+          <pre>領収書整理して。受信箱フォルダの領収書を台帳に追記して、終わったものは処理済みフォルダへ移して。</pre>
+        </div>
+        <p class="hint">終わったら、台帳で金額と勘定科目をざっと目視チェックするのがおすすめです。読み取りに迷った領収書は、スキルがその旨を報告します。</p>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="num">04</span><h2>台帳の見本</h2><span class="sub">1領収書 ＝ 1行</span></div>
+        <div class="ledger">
+          <table>
+            <thead>
+              <tr><th>日付</th><th>店名・発行者</th><th>金額（円）</th><th>勘定科目</th><th>摘要</th><th>ファイル</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="date" data-col="日付">2026-04-03</td>
+                <td data-col="店名">コンビニA 店舗名</td>
+                <td class="num" data-col="金額">1,280</td>
+                <td data-col="科目">消耗品費</td>
+                <td data-col="摘要">文房具・コピー用紙</td>
+                <td data-col="ファイル">receipt_0403.pdf</td>
+              </tr>
+              <tr>
+                <td class="date" data-col="日付">2026-04-05</td>
+                <td data-col="店名">ガソリンスタンドB</td>
+                <td class="num" data-col="金額">6,540</td>
+                <td data-col="科目">車両費</td>
+                <td data-col="摘要">ガソリン代</td>
+                <td data-col="ファイル">receipt_0405.jpg</td>
+              </tr>
+              <tr>
+                <td class="date" data-col="日付">2026-04-08</td>
+                <td data-col="店名">書店C</td>
+                <td class="num" data-col="金額">2,200</td>
+                <td data-col="科目">新聞図書費</td>
+                <td data-col="摘要">参考書籍</td>
+                <td data-col="ファイル">receipt_0408.pdf</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="sample-note">※ 上は形式の見本です。実際の店名・金額は、読み取った領収書の内容がそのまま入ります。</div>
+        </div>
+        <div class="colspec">
+          <div><b>日付</b><span>領収書に印字された発行日</span></div>
+          <div><b>店名・発行者</b><span>発行元の名称</span></div>
+          <div><b>金額</b><span>税込の合計金額</span></div>
+          <div><b>勘定科目</b><span>内容から推定。あとで台帳側で直せます</span></div>
+          <div><b>摘要</b><span>品目など、内容の短いメモ</span></div>
+          <div><b>ファイル</b><span>元の領収書ファイルへの対応づけ</span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="num">05</span><h2>使うときの注意</h2></div>
+        <div class="notes">
+          <div class="note warn">
+            <h3><span class="dot"></span>手書きの領収書は要確認</h3>
+            <p>手書きの金額や宛名は読み取り精度が下がります。台帳に入ったあと、原本と見比べて確認してください。</p>
+          </div>
+          <div class="note warn">
+            <h3><span class="dot"></span>同じ領収書を二重に入れない</h3>
+            <p>処理済みへ移ったファイルは受信箱に戻さないでください。同じ領収書が台帳に2行できてしまいます。</p>
+          </div>
+          <div class="note">
+            <h3><span class="dot"></span>対応形式</h3>
+            <p>PDFと画像（JPG／PNG）に対応します。暗い写真や傾いた画像は読み取りにくいので、明るい場所で真上から撮るのがコツです。</p>
+          </div>
+          <div class="note">
+            <h3><span class="dot"></span>勘定科目は目安</h3>
+            <p>科目は内容からの推定です。確定申告や提出の前に、税理士や会計ソフト側の区分に合わせて台帳で調整してください。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><span class="num">06</span><h2>初回チェックリスト</h2><span class="sub">上から順に確認</span></div>
+        <ul class="check">
+          <li><span class="box"></span><span>受信箱フォルダと処理済みフォルダを作った<small>Googleドライブ内、名前は自由</small></span></li>
+          <li><span class="box"></span><span>台帳用のスプレッドシートを作った<small>空のままでOK</small></span></li>
+          <li><span class="box"></span><span>スキル muse_receipt_pdf_to_sheets をインストールした<small>このシートと同梱のセット</small></span></li>
+          <li><span class="box"></span><span>Museにフォルダと台帳の場所を伝えた</span></li>
+          <li><span class="box"></span><span>領収書1枚で試運転して、台帳に1行増えるのを確認した</span></li>
+        </ul>
+      </section>
+
+      <footer>
+        <span>領収書整理シート — スキル配布用セット</span>
+        <span class="mono">skill: muse_receipt_pdf_to_sheets</span>
+      </footer>
+
+    </div>
+
+    <script>
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          var done = function () {
+            var orig = btn.textContent;
+            btn.textContent = 'コピーしました ✓';
+            btn.classList.add('done');
+            setTimeout(function () { btn.textContent = orig; btn.classList.remove('done'); }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+          } else { fallback(); }
+          function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
