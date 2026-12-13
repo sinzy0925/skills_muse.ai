@@ -71,7 +71,7 @@ Workbook sheets: `領収書一覧` (the ledger), `集計` (totals), `項目の�
 6. Apply the hard rules: merge duplicates, set samples aside, flag handwritten gaps, mark unclear 勘定科目 with （仮）.
 7. Sort by date, assign continuing No. values (continue after the ledger's last number), and append the rows with the I and M formulas. Write with `valueInputOption=USER_ENTERED` so dates and formulas parse.
 8. Read the written range back and check the row values and the 合計 row against the receipts before going on.
-9. Report to the operator: rows added, the new totals, and every 要確認 point (unreadable parts, missing issuer information, provisional 勘定科目， duplicates merged, samples excluded).
+9. Report to the operator: rows added, the new totals, and every 要確認 point (unreadable parts, missing issuer information, provisional 勘定科目， duplicates merged, samples excluded). End the report with the ledger spreadsheet's URL (「台帳はこちら」) so the operator can open it and check the new rows right away. The URL comes from the operator's own environment at runtime; never write it into this skill.
 10. Move each processed file from `領収書整理_実行前` to `領収書整理_実行後` (`drive files update` with `addParents` / `removeParents`). Verify by listing both folders: the inbox should hold only unprocessed files and the done folder should contain the moved ones. Files outside the inbox are never touched.
 
 ## Reading notes
