@@ -1,3 +1,11 @@
+---
+type: skill
+title: "AIアウトプット雑談会 議事録メーカー"
+name: muse_make_gijiroku_ai-output
+description: "Create short meeting minutes and a super-simple report for the AIアウトプット雑談会 from a transcript, then post the minutes with the supplied image to the AIアウトプット雑談会 thread (🧑‍💻サークル) and the text-only simple report to サークル開催報告 in #サークルリーダー交流, both in SHIFT AI's Discord after the user's OK."
+timestamp: 2026-11-13T20:45:51+09:00
+---
+
 # AIアウトプット雑談会 議事録メーカー
 
 ## What this skill does

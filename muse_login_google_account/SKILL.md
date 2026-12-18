@@ -1,3 +1,11 @@
+---
+type: skill
+title: "Google Account Login in the Built-in Browser"
+name: muse_login_google_account
+description: "Get Muse's built-in browser signed in to the Google account the user designates, with the human doing the sign-in themselves, then verify and report which account is signed in."
+timestamp: 2026-11-13T20:45:51+09:00
+---
+
 # Google Account Login in the Built-in Browser
 
 Get Muse's built-in browser signed in to a Google account, so that other work (Gemini, YouTube Studio, Drive, Slides and similar) can use Google services in that browser. The sign-in itself is always done by the human. Muse opens the way, hands the browser over, and verifies the result.

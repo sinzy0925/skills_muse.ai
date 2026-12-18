@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_memory_rotate（メモリーの日次ログ・ローテーション）"
+description: "Rotate Muse's dated memory logs (~/memory/YYYY-MM-DD.md) out of the loaded memory folder once they pass a user-chosen retention period (e.g. 8, 15 or 30 days): carry still-open items into MEMORY.md, move the file to an archive outside the memory folder with mechanical size verification, and after a second period move archived files into a long-term storage subfolder; nothing is ever deleted. Setup begins by explaining the intent, benefits and downsides to first-time users and proceeds only with their agreement. Sets up a nightly cron job with the chosen numbers baked in; the retention period can be changed later by just asking."
+timestamp: 2026-11-30T22:38:48+09:00
+---
+
 # muse_memory_rotate（メモリーの日次ログ・ローテーション）
 
 ## 何をするスキルか

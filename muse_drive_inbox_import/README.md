@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_drive_inbox_import（ドライブ受け取りフォルダ → Muse保管）"
+description: "Import files (mainly large videos) from a dedicated Google Drive inbox folder named 「Muse受け取り」 into Muse's own storage: the user drops a file into the folder and says 「取り込んで」; Muse fetches it into the storage folder, verifies size and duration, indexes it in a memo, and reports completion. Muse never deletes the Drive copies — the user removes them by hand after the report, so Drive works as a pipe and Muse as the tank. Stored files can be shown again in chat with a short '見せて' request."
+timestamp: 2026-11-15T06:04:05+09:00
+---
+
 # muse_drive_inbox_import（ドライブ受け取りフォルダ → Muse保管）
 
 Googleドライブの受け取り専用フォルダを「水道管」にして、大きなファイル（主に動画）をClaude側の保管場所へ取り込むカスタムスキルです。

@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_announcement_ai_output_to_discord（AIアウトプット雑談会 告知メーカー）"
+description: "Build the weekly announcement for the AIアウトプット雑談会 from the fixed example text, dated to the Saturday of the creation week, and post it to the AIアウトプット雑談会 thread (🧑‍💻サークル) in SHIFT AI's Discord via the built-in browser after the user's OK. The Zoom participation block (URL, meeting ID, passcode) is reproduced exactly and never changed."
+timestamp: 2026-11-30T21:56:02+09:00
+---
+
 # muse_announcement_ai_output_to_discord（AIアウトプット雑談会 告知メーカー）
 
 毎週土曜朝8時開催のAIアウトプット雑談会の**告知文を、例文の型どおりに作り、確認後にDiscordへ投稿する**カスタムスキルです。日付は「作成した週の土曜日」に自動で合わせます。投稿は内蔵ブラウザで、ユーザーが本人としてログインした状態で行います。

@@ -1,3 +1,11 @@
+---
+type: skill
+title: "YouTube Video Slide Maker"
+name: muse_make_slides_with_narration_from_texts_to_youtube
+description: "Create YouTube video slide materials (structure, slide text, narration, images and upload.json) from rough notes or a chat conversation log, then put the deck into Google Slides when asked."
+timestamp: 2026-11-13T20:45:51+09:00
+---
+
 # YouTube Video Slide Maker
 
 ## Usage sheet (show it when asked)

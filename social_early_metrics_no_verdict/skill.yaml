@@ -1,0 +1,24 @@
+name: social_early_metrics_no_verdict
+title: No verdict from minutes-old post metrics
+description: Report screenshot or minutes-old social post views plainly without calling a post weak or strong, ranking it, or attributing a cause until posts can be compared at a similar age.
+category: Media
+include_in_prompt: false
+amends:
+  skill: social_content_performance
+  reviewed_revision: be769900846b16cadbdbfc9773a542531a3118ad2b1fd3cf11b6c196d02000ec
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:75538a9c-8edb-47e4-96a4-815144112ea3
+  - assistant-msg-01a28448-e90e-7472-b03f-85724893f6f1
+  - message:ab5c7fe9-770d-478d-9c65-b26fcdd03303
+  - assistant-msg-01a2844d-e3e6-747a-9741-b848a2ddb67f
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Within 14 days a later screenshot or report of minutes-old post metrics, or a comparison of posts of very different ages, is answered with the numbers and their time or age stated plainly and no weak, strong, ranking, prediction or causal verdict until a similar-age comparison is available. If a later number contradicts an earlier read, the correction leads with both numbers. If no such metrics report occurs in the window the result is inconclusive rather than a failure.
+    window_days: 14
+  needs_review: false
+  rationale: 'Amendment to social_content_performance, whose matching post age and young post rules are general and did not stop a casual screenshot read on 2026-12-17. Three just-posted items at 32, 25 and 109 views were called weak in initial speed with a guessed cause about their appeal, and six minutes later one had jumped from 25 to 443 and another from 32 to 121, forcing a correction. The correction itself was prompt and plain, so the gap is only the verdict on minutes-old, age-mismatched numbers, including in casual chat rather than a formal analytics request.'
+  review_after: 2027-01-01T05:42:00+09:00
+  reviewed_at: 2026-12-18T05:42:00+09:00

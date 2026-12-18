@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_check_resident_tax_simulation（住民税シミュレーター結果チェッカー）"
+description: "Check a pasted result from the resident-tax exemption simulator Space: restate the inputs and verdict, independently recompute the key figures, run a missed-item checklist (spouse and household verdict, other income, public-pension additions, disability-certificate status, district class), verify the latest pension and tax information on the web with sources, and report the details. The skill never modifies the simulator and never files anything."
+timestamp: 2026-11-11T18:49:15+09:00
+---
+
 # muse_check_resident_tax_simulation（住民税シミュレーター結果チェッカー）
 
 ## 何をするスキルか

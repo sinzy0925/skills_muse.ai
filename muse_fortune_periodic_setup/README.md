@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_fortune_periodic_setup（占い定期実行セットアップ）"
+description: "A setup-only skill that schedules, changes, and stops recurring runs of the five combined fortune-telling skills: it proposes the weekday rotation, daily time, and image option (with a token-consumption warning), collects the birth information, registers one daily recurring job only after the person's OK, adopts any existing fortune periodic job instead of duplicating it, and refreshes the task meter. It performs no readings itself."
+timestamp: 2026-11-17T15:48:00+09:00
+---
+
 # muse_fortune_periodic_setup（占い定期実行セットアップ）
 
 合体占い5本の **定期実行を設定・変更・停止するためだけ** のカスタムスキルです。このスキル自体は占いをしません。占いの実行は、各曜日に割り当てられた占いスキルが担当します。

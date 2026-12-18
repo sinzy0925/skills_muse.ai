@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_login_google_account（内蔵ブラウザでGoogleにログイン）"
+description: "Get Muse's built-in browser signed in to the Google account the user designates, with the human doing the sign-in themselves, then verify and report which account is signed in."
+timestamp: 2026-11-11T06:49:53+09:00
+---
+
 # muse_login_google_account（内蔵ブラウザでGoogleにログイン）
 
 ## 何をするスキルか

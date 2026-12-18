@@ -1,3 +1,11 @@
+---
+type: skill
+title: "Medical Expenses to Google Sheets Ledger"
+name: muse_medical_expenses_to_sheets
+description: "Organize medical expense records for the Japanese medical expense deduction (医療費控除): read hospital and pharmacy receipts from a Google Drive inbox folder, record transport-to-hospital memos (train, bus, taxi) that need no receipts, dedupe, append rows to a yearly Google Sheets ledger with per-person and category totals, flag items needing confirmation, then move the processed files to a done folder."
+timestamp: 2026-11-13T20:45:51+09:00
+---
+
 # Medical Expenses to Google Sheets Ledger
 
 Organize the records needed for the Japanese medical expense deduction （医療費控除）: read the hospital and pharmacy receipts waiting in a Google Drive inbox folder, combine them with transport-to-hospital memos (train, bus and taxi fares usually have no receipts, so a dated memo is the record), append everything to a yearly Google Sheets ledger, report anything that needs the operator's confirmation, then move the processed files to a done folder. At filing time the ledger can be reshaped into the official 明細書 layout (grouped by person and by hospital or pharmacy).

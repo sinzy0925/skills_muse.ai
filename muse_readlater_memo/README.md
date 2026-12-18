@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_readlater_memo（あとで見るメモ登録）"
+description: "Register a URL the user sends in chat into the read-later memo Space (あとで見るメモ): read the linked content, write a title, a short summary with key points, and tags, then add the card through the Space's addmemo action. Also fills in summaries for cards the user added directly in the Space without one, using listmemos and updatememo."
+timestamp: 2026-11-23T12:01:03+09:00
+---
+
 # muse_readlater_memo（あとで見るメモ登録）
 
 ## 何をするスキルか

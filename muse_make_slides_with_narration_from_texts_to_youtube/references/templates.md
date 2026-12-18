@@ -1,3 +1,10 @@
+---
+type: reference
+title: "Templates and schemas"
+description: "Adapted from the youtube-video-make skill in the skills-youtube-make repository for use inside Muse. Keep the Markdown files as the human readable copy and upload.json as the machine readable copy of "
+timestamp: 2026-11-11T07:21:18+09:00
+---
+
 # Templates and schemas
 
 Adapted from the youtube-video-make skill in the skills-youtube-make repository for use inside Muse. Keep the Markdown files as the human readable copy and upload.json as the machine readable copy of the same content.

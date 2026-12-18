@@ -1,3 +1,11 @@
+---
+type: skill
+title: "Receipt PDFs to Google Sheets Ledger"
+name: muse_receipt_pdf_to_sheets
+description: "Organize receipt PDFs and images from a Google Drive inbox folder into a Google Sheets expense ledger for Japanese tax filing: read each receipt (printed or handwritten), dedupe, append rows in a fixed 15-column format with tax-rate and invoice fields, report items needing confirmation, then move the processed files to a done folder."
+timestamp: 2026-12-13T17:18:30+09:00
+---
+
 # Receipt PDFs to Google Sheets Ledger
 
 Organize receipts for a Japanese tax return （確定申告）: read the receipt PDFs and images waiting in a Google Drive inbox folder, append them to a Google Sheets expense ledger in a fixed format, report anything that needs the operator's confirmation, then move the processed files to a done folder.

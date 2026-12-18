@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_make_slides_with_narration_from_texts_to_youtube（YouTube Video Slide Maker）"
+description: "Create YouTube video slide materials (structure, slide text, narration, images and upload.json) from rough notes or a chat conversation log, then put the deck into Google Slides when asked."
+timestamp: 2026-11-11T06:49:53+09:00
+---
+
 # muse_make_slides_with_narration_from_texts_to_youtube（YouTube Video Slide Maker）
 
 殴り書きメモや会話ログから、YouTube動画の素材一式（構成・スライド本文・ナレーション原稿・画像・タイトル案／概要欄案）を作り、Googleスライドへは**見出し・本文・表を画像化せず、編集可能なテキストのまま**投入するカスタムスキルです。

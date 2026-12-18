@@ -1,3 +1,11 @@
+---
+type: skill
+title: "muse_install_sns_post_translate（SNS投稿翻訳AI セット専用インストーラー）"
+name: muse_install_sns_post_translate
+description: "SNS投稿翻訳AIセット（muse_sns_post_translate＋SNS投稿翻訳シート）だけを、安全チェック付きでインストールする専用スキル。"
+timestamp: 2026-12-10T21:40:15+09:00
+---
+
 # muse_install_sns_post_translate（SNS投稿翻訳AI セット専用インストーラー）
 
 ## 目的

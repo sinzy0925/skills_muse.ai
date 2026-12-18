@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_medical_expenses_to_sheets（医療費をスプレッドシート台帳へ）"
+description: "Organize medical expense records for the Japanese medical expense deduction (医療費控除): read hospital and pharmacy receipts from a Google Drive inbox folder, record transport-to-hospital memos (train, bus, taxi) that need no receipts, dedupe, append rows to a yearly Google Sheets ledger with per-person and category totals, flag items needing confirmation, then move the processed files to a done folder."
+timestamp: 2026-11-10T23:44:52+09:00
+---
+
 # muse_medical_expenses_to_sheets（医療費をスプレッドシート台帳へ）
 
 ## 何をするスキルか

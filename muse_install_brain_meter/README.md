@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_install_brain_meter（Muse脳みそ爆発メーター専用インストーラー）"
+description: "Install only the Muse Brain Explosion Meter (an app-type space rebuilt from its spec document, using the bundled sample screenshots as the visual reference) plus the muse_memory_rotate skill and its nightly archiving job, from the downloaded and extracted skills_muse.ai repository ZIP. For people who want just the meter, not the full skill and space collection (that is muse_install_app)."
+timestamp: 2026-12-15T10:22:24+09:00
+---
+
 # muse_install_brain_meter（Muse脳みそ爆発メーター専用インストーラー）
 
 Museの「頭のぱんぱん具合」を爆発度（％）で見える化する **Muse脳みそ爆発メーターだけ** を、自分の環境にインストールするためのカスタムスキルです。

@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_make_gijiroku_ai-output（AIアウトプット雑談会 議事録メーカー）"
+description: "Create short meeting minutes and a super-simple report for the AIアウトプット雑談会 from a transcript, then post the minutes with the supplied image to the AIアウトプット雑談会 thread (🧑‍💻サークル) and the text-only simple report to サークル開催報告 in #サークルリーダー交流, both in SHIFT AI's Discord after the user's OK."
+timestamp: 2026-11-11T06:49:53+09:00
+---
+
 # muse_make_gijiroku_ai-output（AIアウトプット雑談会 議事録メーカー）
 
 AIアウトプット雑談会の議事内容の文字起こしから、**短い議事録と超簡単議事録の2つ**を作り、確認後にDiscordの2か所へそれぞれ投稿するカスタムスキルです。投稿は内蔵ブラウザで、ユーザーが本人としてログインした状態で行います。

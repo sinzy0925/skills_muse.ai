@@ -1,3 +1,10 @@
+---
+type: reference
+title: "Delivery into Google Slides"
+description: "Put a packaged video folder into Google Slides with editable text on each slide. Follow the steps below unless the user asks for design fidelity over editability (see the exception)."
+timestamp: 2026-11-04T19:17:20+09:00
+---
+
 # Delivery into Google Slides
 
 Put a packaged video folder into Google Slides with editable text on each slide. Follow the steps below unless the user asks for design fidelity over editability (see the exception).

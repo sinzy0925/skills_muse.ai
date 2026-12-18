@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_up_to_x（Xに投稿するスキル）"
+description: "Post to X from the account logged in on the user's PC Chrome through the Muse from Meta extension (the built-in browser cannot log in to X), with the text confirmed by the user first, an explicit check on whether an attachment is needed, free-account limit checks, and verification of every post and reply."
+timestamp: 2026-11-16T21:41:24+09:00
+---
+
 # muse_up_to_x（Xに投稿するスキル）
 
 ## 何をするスキルか

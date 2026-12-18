@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_up_youtube_from_google_drive_mp4（Google Drive mp4 → YouTube Uploader）"
+description: "Upload an mp4 stored in Google Drive to YouTube: fetch the file via the Drive connector, confirm the title, visibility and other required items with the user, then upload through YouTube Studio in Muse's built-in browser, where the user signs in themselves."
+timestamp: 2026-11-11T06:49:53+09:00
+---
+
 # muse_up_youtube_from_google_drive_mp4（Google Drive mp4 → YouTube Uploader）
 
 Googleドライブに置いたmp4を、**自分の端末にダウンロードすることなく**YouTubeへアップロードするカスタムスキルです。

@@ -8,6 +8,9 @@ description: |
 license: MIT
 metadata:
   version: "4.0.0"
+type: skill
+title: "Humanizer: remove AI writing patterns"
+timestamp: 2026-12-11T22:21:17+09:00
 ---
 
 # Humanizer: remove AI writing patterns

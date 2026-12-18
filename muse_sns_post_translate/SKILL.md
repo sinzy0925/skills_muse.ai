@@ -1,3 +1,11 @@
+---
+type: skill
+title: "muse_sns_post_translate（SNS投稿翻訳AI・媒体ごとに作り替えて投稿）"
+name: muse_sns_post_translate
+description: "元投稿を診断し、Threads／Instagram／Xそれぞれの読まれ方に合わせて文面と画像を作り替えて、下書き確認のうえで投稿するスキル。SNS投稿翻訳シートのスペースとセットで使う。"
+timestamp: 2026-12-10T21:41:58+09:00
+---
+
 # muse_sns_post_translate（SNS投稿翻訳AI・媒体ごとに作り替えて投稿）
 
 ## 目的

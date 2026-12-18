@@ -1,3 +1,11 @@
+---
+type: skill
+title: "Post to X via Muse from Meta"
+name: muse_up_to_x
+description: "Post to X from the account logged in on the user's PC Chrome through the Muse from Meta extension (the built-in browser cannot log in to X), with the text confirmed by the user first, an explicit check on whether an attachment is needed, free-account limit checks, and verification of every post and reply."
+timestamp: 2026-11-16T21:41:24+09:00
+---
+
 # Post to X via Muse from Meta
 
 Post to X (text, with an optional image, video or GIF attachment, plus optional follow-up replies) from the X account that is logged in on the user's own PC Chrome through the Muse from Meta extension. The built-in browser cannot log in to X, so it is never used for this skill. The post text is always confirmed by the user first, and whether an attachment is needed is always asked.

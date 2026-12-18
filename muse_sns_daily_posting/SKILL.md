@@ -1,3 +1,11 @@
+---
+type: skill
+title: "Daily SNS Posting Workflow"
+name: muse_sns_daily_posting
+description: "Prepare, confirm and publish a daily Instagram reel or carousel plus a Threads text post from a stock of ready-made materials, with preview and explicit user approval before anything is published."
+timestamp: 2026-11-13T20:45:51+09:00
+---
+
 # Daily SNS Posting Workflow
 
 Run one posting cycle for a brand account on Instagram and Threads from a stock of ready-made materials: prepare the next Instagram item and the next Threads text, present a final confirmation, and publish only after the user approves.

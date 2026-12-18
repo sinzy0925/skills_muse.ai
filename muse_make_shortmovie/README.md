@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_make_shortmovie（ナレーション付きショート動画作成）"
+description: "Make a vertical short movie at the maximum length one request can produce (6 generated clips of about 10 seconds each, about 60 seconds total) about a theme the user gives. The scene plan and all narration scripts are confirmed with the user before anything is generated; the clips' own audio is never used — a single-voice narration is synthesized per scene, measured to fit its 10 seconds, laid over the picture, and the scenes are joined into one movie."
+timestamp: 2026-11-16T05:41:20+09:00
+---
+
 # muse_make_shortmovie（ナレーション付きショート動画作成）
 
 テーマを渡すと、約60秒の縦型ショート動画を作るカスタムスキルです。先程の「スキル紹介動画」の作り方を、そのまま手順化したものです。

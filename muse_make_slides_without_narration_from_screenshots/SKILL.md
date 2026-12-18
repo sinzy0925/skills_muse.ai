@@ -1,3 +1,11 @@
+---
+type: skill
+title: "スクショからプレゼン資料作成（ノート無し）(Slides without Narration from Screenshots)"
+name: muse_make_slides_without_narration_from_screenshots
+description: "Turn a set of screenshots (in filename/timestamp order) plus the user's one-line brief into a finished presentation deck in Google Slides with NO speaker notes: the work to do on each page is written on the slide itself in large bold text, original images are pasted as-is, and privacy masks plus numbered click annotations are added as movable slide shapes on top."
+timestamp: 2026-11-13T20:45:51+09:00
+---
+
 # スクショからプレゼン資料作成（ノート無し）(Slides without Narration from Screenshots)
 
 ## What this skill does

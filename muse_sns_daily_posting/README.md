@@ -1,3 +1,10 @@
+---
+type: readme
+title: "muse_sns_daily_posting（毎日のSNS投稿）"
+description: "Prepare, confirm and publish a daily Instagram reel or carousel plus a Threads text post from a stock of ready-made materials, with preview and explicit user approval before anything is published."
+timestamp: 2026-11-11T06:49:53+09:00
+---
+
 # muse_sns_daily_posting（毎日のSNS投稿）
 
 ## 何をするスキルか

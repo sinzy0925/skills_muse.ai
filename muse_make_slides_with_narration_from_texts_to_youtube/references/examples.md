@@ -1,3 +1,10 @@
+---
+type: reference
+title: "Worked examples"
+description: "Adapted from the examples of the source skill, with the Muse phrasing for questions and options."
+timestamp: 2026-11-04T19:17:20+09:00
+---
+
 # Worked examples
 
 Adapted from the examples of the source skill, with the Muse phrasing for questions and options.

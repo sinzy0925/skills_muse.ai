@@ -1,3 +1,11 @@
+---
+type: skill
+title: "muse_readlater_memo"
+name: muse_readlater_memo
+description: "Register a URL the user sends in chat into the read-later memo Space (あとで見るメモ): read the linked content, write a title, a short summary with key points, and tags, then add the card through the Space's addmemo action. Also fills in summaries for cards the user added directly in the Space without one, using listmemos and updatememo."
+timestamp: 2026-11-23T12:01:03+09:00
+---
+
 # muse_readlater_memo
 
 チャットで送られたURLを読み、タイトル・要約・タグを付けて「あとで見るメモ」スペースに登録するスキル。スペースに直接登録された要約なしのカードに、あとから要約を埋めることもできる。

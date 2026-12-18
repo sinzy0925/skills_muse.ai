@@ -1,3 +1,11 @@
+---
+type: skill
+title: "スクショから手順スライド作成 (Slides from Screenshots)"
+name: muse_make_slides_with_narration_from_screenshots_to_youtube
+description: "Turn a set of screenshots (in filename/timestamp order) plus the user's one-line brief into an editable Google Slides how-to deck: original images pasted as-is, privacy masks and numbered click annotations added as movable slide shapes on top, and per-slide narration of the work steps in the speaker notes for YouTube use."
+timestamp: 2026-11-13T20:45:51+09:00
+---
+
 # スクショから手順スライド作成 (Slides from Screenshots)
 
 ## What this skill does
