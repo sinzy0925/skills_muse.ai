@@ -1,0 +1,5 @@
+name: "muse_uninstall"
+title: "スキル一式アンインストーラー"
+description: "Remove what muse_install_app installed, for people who tried the whole set and decided they do not want it. Inventories the installed custom skills, the sixteen Spaces, the always-referenced rules memo, and any scheduled jobs the install created, shows the list, and deletes only after the user's explicit OK. Lets the user remove everything, only the Spaces, only the skills, or keep named items. Never deletes the user's own pre-existing or modified items without asking, and removes itself last."
+category: "Work and knowledge"
+include_in_prompt: false
