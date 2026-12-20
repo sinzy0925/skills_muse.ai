@@ -2,7 +2,7 @@
 type: readme
 title: "muse_album_track_rename"
 description: "分割済みアルバムの連番音声ファイルを、曲名リストの順番どおりに曲名へリネームするスキル。まず1つ目だけ実行して止め、形式のOKをもらってから残りを続ける。"
-timestamp: 2026-12-19T23:40:09+09:00
+timestamp: 2026-12-20T09:27:38+09:00
 ---
 
 # muse_album_track_rename
