@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>アルバム曲名リネームシート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eceef1; --panel:#ffffff; --panel2:#f6f7f9; --ink:#161a22; --sub:#5b6472;
+  --line:#d7dbe2; --accent:#c2410c; --accent-ink:#ffffff; --accent-soft:#fdeee6;
+  --ok:#16703c; --warn-bg:#fff4d6; --warn-ink:#7a5200; --warn-line:#e5c15c;
+  --mono-bg:#171b24; --mono-ink:#eef1f6;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#101319; --panel:#1a1f2a; --panel2:#141922; --ink:#eef1f6; --sub:#9aa5b5;
+    --line:#2c3444; --accent:#f0783c; --accent-ink:#1a120b; --accent-soft:#33200f;
+    --ok:#4cc38a; --warn-bg:#33290f; --warn-ink:#f2cd72; --warn-line:#6b5716;
+    --mono-bg:#0b0e14; --mono-ink:#eef1f6;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+  line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 48px}
+
+/* intro */
+.intro{margin:4px 0 18px}
+.intro h1{font-size:clamp(22px,4.5vw,32px);font-weight:900;line-height:1.35;margin:0 0 8px;letter-spacing:.01em}
+.intro p{margin:0;color:var(--sub);font-size:15px;max-width:46em}
+.intro code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;list-style:none;padding:0}
+.steps li{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:14px;font-weight:700}
+.steps .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:900}
+.steps .arrow{color:var(--sub);align-self:center;font-weight:700}
+
+.layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card h2{font-size:16px;font-weight:900;margin:0 0 4px}
+.card .hint{color:var(--sub);font-size:13px;margin:0 0 14px}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+label.flabel{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:14px;margin-bottom:6px}
+.count{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--accent);white-space:nowrap}
+.count small{color:var(--sub);font-family:inherit}
+input[type="text"],textarea{
+  width:100%;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;
+  padding:11px 12px;font-size:16px;outline:none;
+}
+input[type="text"]:focus,textarea:focus{border-color:var(--accent);background:var(--panel)}
+textarea{line-height:1.7;resize:vertical}
+#tracks{font-family:"IBM Plex Mono","Noto Sans JP",monospace;font-size:14.5px;min-height:300px}
+.subnote{color:var(--sub);font-size:12.5px;margin-top:6px}
+
+/* album / artist */
+.name-fields{display:grid;grid-template-columns:1fr;gap:0 14px}
+@media(min-width:560px){.name-fields{grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
+
+.warn{
+  border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-ink);
+  border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:14px;
+}
+.warn ul{margin:0;padding-left:1.2em}
+.warn li{margin:2px 0}
+
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn-ghost{
+  background:transparent;border:1.5px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-weight:700;font-size:14px;color:var(--ink);
+}
+.btn-ghost:active{background:var(--panel2)}
+
+/* output */
+.out-col{position:static}
+@media(min-width:900px){.out-col{position:sticky;top:16px}}
+pre#output,pre.mono{
+  margin:0;background:var(--mono-bg);color:var(--mono-ink);border-radius:10px;
+  padding:16px;font-family:"IBM Plex Mono","Noto Sans JP",monospace;font-size:13.5px;
+  line-height:1.75;white-space:pre-wrap;word-break:break-word;max-height:62vh;overflow:auto;
+}
+.copy-row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.btn-copy{
+  flex:1;min-width:200px;background:var(--accent);color:var(--accent-ink);border:none;
+  border-radius:999px;padding:13px 20px;font-size:16px;font-weight:900;
+}
+.btn-copy:active{opacity:.85}
+.copy-msg{font-size:14px;font-weight:700;color:var(--ok);min-height:1.5em}
+.after{color:var(--sub);font-size:13px;margin:12px 0 0}
+.after b{color:var(--ink)}
+
+/* amazon request builder */
+.below{margin-top:16px}
+.amz-layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media(min-width:900px){.amz-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+#amzUrl{font-family:"IBM Plex Mono",monospace;font-size:14.5px}
+#amzBody{min-height:244px;font-size:15px}
+pre#amzOutput{max-height:52vh}
+
+/* audacity skill note */
+.skill-note h3{font-size:15px;font-weight:900;margin:18px 0 8px}
+.skill-note p{margin:0}
+.skill-note code,.skill-note kbd{
+  font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--panel2);
+  border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap;
+}
+.skill-note ol{margin:0;padding-left:1.5em}
+.skill-note li{margin:4px 0}
+.skill-note .skill-result{margin-top:14px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="intro">
+    <h1>分割したアルバムを、曲名にリネーム</h1>
+    <p>アルバム名・アーティスト名・曲名リストを入れるだけで、デスクトップのアルバム名と同じフォルダの中身を曲名に変えて、mp3タグまで付けるスキル <code>muse_album_track_rename</code> への依頼文ができます。</p>
+    <ol class="steps">
+      <li><span class="n">1</span>入力する</li><span class="arrow" aria-hidden="true">→</span>
+      <li><span class="n">2</span>依頼文をコピー</li><span class="arrow" aria-hidden="true">→</span>
+      <li><span class="n">3</span>Museに貼る</li>
+    </ol>
+  </header>
+
+  <div class="layout">
+    <!-- 入力 -->
+    <section class="card" aria-label="入力">
+      <h2>入力</h2>
+      <p class="hint">最初は Prince『1999』の実例が入っています。そのまま試すか、書き換えてください。</p>
+
+      <div class="name-fields">
+        <div class="field">
+          <label class="flabel" for="album">アルバム名</label>
+          <input type="text" id="album" autocomplete="off" placeholder="例：1999">
+          <p class="subnote">デスクトップに、アルバム名と同じ名前のフォルダを用意してください。</p>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="artist">アーティスト名</label>
+          <input type="text" id="artist" autocomplete="off" placeholder="例：Prince">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="tracks">曲名リスト（1行1曲・曲順どおり）
+          <span class="count"><span id="trackCount">0</span> <small>曲</small></span>
+        </label>
+        <textarea id="tracks" spellcheck="false" placeholder="1行に1曲ずつ、曲順どおりに入れてください"></textarea>
+        <p class="subnote">空行は数えません。表記（大文字・小文字、括弧など）はそのまま使われます。</p>
+      </div>
+
+      <div class="warn" id="warn" hidden><ul id="warnList"></ul></div>
+
+      <div class="row-btns">
+        <button type="button" class="btn-ghost" id="btnExample">実例（1999）に戻す</button>
+        <button type="button" class="btn-ghost" id="btnClear">空にする</button>
+      </div>
+    </section>
+
+    <!-- 出力 -->
+    <section class="card out-col" aria-label="依頼文">
+      <h2>依頼文</h2>
+      <p class="hint">入力に合わせて自動で作られます。コピーして Muse のチャットに貼ってください。</p>
+      <pre id="output" aria-live="polite"></pre>
+      <div class="copy-row">
+        <button type="button" class="btn-copy" id="btnCopy">依頼文をコピー</button>
+        <span class="copy-msg" id="copyMsg" role="status"></span>
+      </div>
+      <p class="after">貼ったあとは Muse が、フォルダ内の<b>全体数が合っているか先にチェック</b>してから、順番どおりにリネームしてmp3タグを付けます。数が合わなければ止めて知らせます。</p>
+    </section>
+  </div>
+
+  <!-- Amazon Music 曲リスト依頼文（スキル不要） -->
+  <section class="card below" aria-label="Amazon Musicの曲リスト依頼文">
+    <h2>Amazon Music の曲リスト依頼文（スキル不要）</h2>
+    <p class="hint">アルバムのURLを貼り替えるだけで、何度でも使えます。コピーして Muse のチャットに貼ると、ブラウザの拡張機能で開いて曲リストを作ります。</p>
+
+    <div class="amz-layout">
+      <div>
+        <div class="field">
+          <label class="flabel" for="amzUrl">アルバムのURL</label>
+          <input type="text" id="amzUrl" autocomplete="off" spellcheck="false" placeholder="https://music.amazon.co.jp/albums/…">
+          <p class="subnote">Amazon Music でアルバムを開いて、アドレスバーのURLをそのまま貼ってください。</p>
+        </div>
+
+        <div class="field">
+          <label class="flabel" for="amzBody">依頼の文面</label>
+          <textarea id="amzBody" spellcheck="false"></textarea>
+          <p class="subnote">文面も自由に書き換えられます。</p>
+        </div>
+
+        <div class="warn" id="amzWarn" hidden><ul id="amzWarnList"></ul></div>
+
+        <div class="row-btns">
+          <button type="button" class="btn-ghost" id="btnAmzReset">元の文面に戻す</button>
+          <button type="button" class="btn-ghost" id="btnAmzClearUrl">URLを空にする</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="flabel" style="margin-bottom:6px">依頼文</span>
+        <pre class="mono" id="amzOutput" aria-live="polite"></pre>
+        <div class="copy-row">
+          <button type="button" class="btn-copy" id="btnAmzCopy">依頼文をコピー</button>
+          <span class="copy-msg" id="amzCopyMsg" role="status"></span>
+        </div>
+        <p class="after">返ってきたテキストでは、1つ目のリストの最後に<b>合計？？分？？秒</b>が付きます。2つ目の <b>---</b> の下にある<b>番号_曲名のみ</b>のリストを、上のシートの曲名リストに貼ればそのまま使えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audacity ラベル付けスキル -->
+  <section class="card below skill-note" aria-label="Audacityラベル付けスキル">
+    <h2>Audacity ラベル付けスキル</h2>
+    <p>スキル名　<code>muse_audacity_label_boundaries</code></p>
+
+    <h3>人間作業の前提　Audacity作業</h3>
+    <ol>
+      <li>長い曲を人間が <kbd>Command+I</kbd> で分割済みであること。</li>
+      <li>全体表示で、1曲目の最初を <kbd>Command+B</kbd> でラベル付け済みであること。</li>
+    </ol>
+
+    <p class="skill-result">この状態で、スキルを呼び出すと、最後まで、ラベルをつけてくれる。</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  var EXAMPLE = {
+    tracks: [
+      "1_1999",
+      "2_Little Red Corvette",
+      "3_Delirious",
+      "4_Let's Pretend We're Married",
+      "5_D.M.S.R.",
+      "6_Automatic",
+      "7_Something in the Water (Does Not Compute)",
+      "8_Free",
+      "9_Lady Cab Driver",
+      "10_All the Critics Love U in New York",
+      "11_International Lover"
+    ].join("\n"),
+    album: "1999",
+    artist: "Prince"
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var tracksEl=$("tracks"), albumEl=$("album"), artistEl=$("artist"),
+      outEl=$("output"), countEl=$("trackCount"), warnEl=$("warn"), warnList=$("warnList"),
+      copyMsg=$("copyMsg");
+
+  function lines(){
+    return tracksEl.value.split("\n").map(function(s){return s.trim();})
+      .filter(function(s){return s.length>0;});
+  }
+
+  function build(){
+    var album = albumEl.value.trim() || "（アルバム名）";
+    var artist = artistEl.value.trim() || "（アーティスト名）";
+    var tracks = lines();
+    var parts = [];
+    parts.push("muse_album_track_rename");
+    parts.push("アルバム名：" + album);
+    parts.push("デスクトップのアルバム名と同じフォルダ内部を以下に変更して");
+    parts.push("全体数が合ってるか先にチェックして");
+    parts.push("");
+    parts.push(tracks.length ? tracks.join("\n") : "（曲名リスト）");
+    parts.push("");
+    parts.push("—");
+    parts.push("mp3のタグも付けて");
+    parts.push("1）ファイル名をそのまま、タイトルにする");
+    parts.push("2）アルバム名を" + album + "にする");
+    parts.push("3）アーティスト名を" + artist + "にする");
+    parts.push("");
+    parts.push("—");
+    parts.push("デスクトップのアルバム名フォルダを以下の2つのフォルダにコピーして");
+    parts.push("");
+    parts.push("フォルダ名固定");
+    parts.push("1）");
+    parts.push("/Users/あなたのユーザー名/Music/Music/Media.localized/Automatically Add to Music.localized");
+    parts.push("");
+    parts.push("アーティスト名以下に入れたい");
+    parts.push("2）");
+    parts.push("/Users/あなたのユーザー名/Library/CloudStorage/Box-Box/Music/" + artist + "/");
+    return parts.join("\n");
+  }
+
+  function warnings(){
+    var w = [], tracks = lines();
+    if(!albumEl.value.trim()) w.push("アルバム名が空です。");
+    if(!artistEl.value.trim()) w.push("アーティスト名が空です。");
+    if(tracks.length===0) w.push("曲名リストが空です。1行1曲で入れてください。");
+    var bad = tracks.filter(function(s){ return /[\\\/:*?"<>|]/.test(s); });
+    if(bad.length) w.push("Windowsで使えない文字（\\ / : * ? \" < > |）を含む曲名があります：" + bad.join("、"));
+    var seen={}, dup=[];
+    tracks.forEach(function(s){ if(seen[s] && dup.indexOf(s)<0) dup.push(s); seen[s]=true; });
+    if(dup.length) w.push("同じファイル名が重複しています：" + dup.join("、"));
+    var dot = tracks.filter(function(s){ return s.endsWith("."); });
+    if(dot.length) w.push("ピリオドで終わる曲名があります（例：" + dot[0] + "）。拡張子が付くと「..mp3」とドットが並びます。そのままでよければ問題ありません。");
+    return w;
+  }
+
+  function render(){
+    countEl.textContent = lines().length;
+    outEl.textContent = build();
+    var w = warnings();
+    warnEl.hidden = w.length===0;
+    warnList.innerHTML = "";
+    w.forEach(function(msg){
+      var li=document.createElement("li"); li.textContent=msg; warnList.appendChild(li);
+    });
+  }
+
+  function setExample(){
+    tracksEl.value=EXAMPLE.tracks;
+    albumEl.value=EXAMPLE.album; artistEl.value=EXAMPLE.artist;
+    render();
+  }
+  $("btnExample").addEventListener("click", function(){ setExample(); copyMsg.textContent=""; });
+  $("btnClear").addEventListener("click", function(){
+    tracksEl.value=""; albumEl.value=""; artistEl.value="";
+    render(); copyMsg.textContent=""; albumEl.focus();
+  });
+
+  [tracksEl,albumEl,artistEl].forEach(function(el){
+    el.addEventListener("input", render); el.addEventListener("change", render);
+  });
+
+  $("btnCopy").addEventListener("click", function(){
+    var text = build();
+    function done(){ copyMsg.textContent="コピーしました。Museに貼ってください。"; }
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ copyMsg.textContent="コピーできませんでした。依頼文を長押し／選択してコピーしてください。"; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  });
+
+  setExample();
+})();
+
+(function(){
+  var DEFAULT_URL = "https://music.amazon.co.jp/albums/B07G539SDB";
+  var DEFAULT_BODY = [
+    "ブラウザの拡張機能を使って、上記urlを開いて",
+    "先頭の曲から順番に、2つに分けず1つのテキストで以下の形で出力して",
+    "（？？には実際のアルバム名と合計時間を入れて）",
+    "",
+    "---",
+    "アルバム名：？？",
+    "時間、経過時間、番号_曲名のリスト",
+    "合計？？分？？秒",
+    "---",
+    "番号_曲名のみのリスト"
+  ].join("\n");
+
+  var $ = function(id){ return document.getElementById(id); };
+  var urlEl=$("amzUrl"), bodyEl=$("amzBody"), outEl=$("amzOutput"),
+      warnEl=$("amzWarn"), warnList=$("amzWarnList"), copyMsg=$("amzCopyMsg");
+
+  function build(){
+    var url = urlEl.value.trim();
+    var body = bodyEl.value.replace(/\s+$/,"");
+    return (url || "（Amazon MusicのURL）") + "\n\n" + (body || "（依頼の文面）");
+  }
+
+  function render(){
+    outEl.textContent = build();
+    var w = [];
+    var url = urlEl.value.trim();
+    if(!url) w.push("URLが空です。アルバムのURLを貼ってください。");
+    else if(!/^https?:\/\//.test(url)) w.push("URLの形になっていません。https:// から貼ってください。");
+    else if(url.indexOf("music.amazon") < 0) w.push("Amazon Music のURLではないようです。このままでも送れます。");
+    if(!bodyEl.value.trim()) w.push("依頼の文面が空です。");
+    warnEl.hidden = w.length===0;
+    warnList.innerHTML = "";
+    w.forEach(function(msg){
+      var li=document.createElement("li"); li.textContent=msg; warnList.appendChild(li);
+    });
+  }
+
+  function reset(){
+    urlEl.value = DEFAULT_URL;
+    bodyEl.value = DEFAULT_BODY;
+    copyMsg.textContent = "";
+    render();
+  }
+  $("btnAmzReset").addEventListener("click", reset);
+  $("btnAmzClearUrl").addEventListener("click", function(){
+    urlEl.value = ""; copyMsg.textContent = ""; render(); urlEl.focus();
+  });
+  [urlEl, bodyEl].forEach(function(el){
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+
+  $("btnAmzCopy").addEventListener("click", function(){
+    var text = build();
+    function done(){ copyMsg.textContent="コピーしました。Museに貼ってください。"; }
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ copyMsg.textContent="コピーできませんでした。依頼文を長押し／選択してコピーしてください。"; }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>

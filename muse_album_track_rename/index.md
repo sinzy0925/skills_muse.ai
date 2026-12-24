@@ -11,3 +11,4 @@ timestamp: 2026-12-20T09:36:23+09:00
 - [SKILL.md](SKILL.md)
 - [使い方シート.md](使い方シート.md)
 - [skill.yaml](skill.yaml)
+- [アルバム曲名リネームシート.html](アルバム曲名リネームシート.html)
