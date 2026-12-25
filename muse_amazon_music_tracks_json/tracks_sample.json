@@ -22,7 +22,7 @@
     {
       "number": 3,
       "position": 2,
-      "title": "3曲目の曲名（画面では2番）",
+      "title": "3曲目の曲名（画面では3番、音声内では2曲目）",
       "artist": "アーティスト名",
       "duration_sec": 294,
       "elapsed_sec": 254

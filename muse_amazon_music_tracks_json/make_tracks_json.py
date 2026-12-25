@@ -17,9 +17,13 @@
 "source_duration_sec": 200 のように別に書く。
 欠番は音声に入っていないので、出力の duration_sec は0、
 経過時間にも加算しない。
-各曲には position（表示されている曲だけを数えた連番＝画面の番号）も付ける。
-欠番の position は null。number（元の曲番）と position（画面の番号）が
-ずれることが、欠番がある場合の事故の元になるため、両方を残す。
+number は Amazon Music の画面に表示されている番号そのまま。
+元のチャート順位など画面に無い番号で振り直してはいけない
+（2026-12-25、画面42番のAllentownを元の順位43番として欠番42を
+作ってしまい、後ろ全部の番号が画面とずれた）。
+元の順位を残したい場合は source_number に別に書く。
+各曲には position（音声に入っている曲だけを数えた連番）も付ける。
+欠番の position は null。画面の番号自体が飛んでいる場合だけ欠番になる。
 """
 
 import json
@@ -76,14 +80,17 @@ def main():
             out_tracks.append(entry)
             continue
         position += 1
-        out_tracks.append({
+        entry = {
             "number": t["number"],
             "position": position,
             "title": t["title"],
             "artist": t.get("artist", data.get("artist", "")),
             "duration_sec": dur,
             "elapsed_sec": elapsed,
-        })
+        }
+        if t.get("source_number") is not None:
+            entry["source_number"] = t["source_number"]
+        out_tracks.append(entry)
         if dur is None:
             unknown_time.append(t["number"])
         else:
@@ -99,7 +106,7 @@ def main():
           f" / 合計: {elapsed // 60}分{elapsed % 60}秒")
     if missing:
         print(f"欠番（表示なし、jsonにも明記）: {missing}")
-        print("注意: 欠番より後ろは number（元の曲番）と position（画面の番号）がずれます")
+        print("注意: 欠番より後ろは number（画面の番号）と position（音声内の連番）がずれます")
     if unknown_time:
         print(f"警告: 時間が分からない曲 {unknown_time} があるため、"
               "それ以降の経過時間はずれます")

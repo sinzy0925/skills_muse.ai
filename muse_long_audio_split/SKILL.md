@@ -26,7 +26,7 @@ timestamp: 2026-12-25T10:42:00+09:00
 - `tracks.json`：曲リスト。形式は同梱の `tracks_sample.json` を参照
   （album、artist、tracks[] に number / position / title / artist /
   duration_sec / elapsed_sec。elapsed_sec は1曲目の開始を0とした経過秒。
-  number＝元の曲番、position＝画面の番号。欠番は
+  number＝画面の番号、position＝音声内の連番。欠番は
   {"number": 42, "position": null, "missing": true, "duration_sec": 0}
   の形で明記されていること。番号が飛んでいるのに欠番の明記が無い
   旧形式のjsonは、アプリが先に止めて報告する）
@@ -36,9 +36,9 @@ timestamp: 2026-12-25T10:42:00+09:00
 欠番がある曲リストは、無い曲を補完せず、そのまま使う。
 欠番より後ろは number と position がずれる。ファイル名の範囲は
 既定で number 基準として読み、音声の長さと照合して
-「画面の番号の範囲に見える」と判定したら、勝手に切り替えず止めて報告する。
-その場合は依頼者に確認し、画面の番号で切るなら --range-by position、
-元の曲番で切るなら正しい --start / --end を明示して再実行する。
+「音声内の連番の範囲に見える」と判定したら、勝手に切り替えず止めて報告する。
+その場合は依頼者に確認し、音声内の連番で切るなら --range-by position、
+画面の番号で切るなら正しい --start / --end を明示して再実行する。
 
 tracks.json が実行エリア（Driveフォルダ等）に無い場合は、
 先に `muse_amazon_music_tracks_json` スキルで Amazon Music から

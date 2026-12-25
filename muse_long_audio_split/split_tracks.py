@@ -17,7 +17,7 @@
   4. 無音が見つからない曲があったら、勝手に切らずに止めて報告する
   5. mp4 名が *_01-06.mp4 のとき --start 1 --end 6 とみなす（引数で上書き可）
   6. 欠番（"missing": true）は音声に入っていない曲として扱い、分割対象から外す。
-     欠番より後ろは number（元の曲番）と position（画面の番号）がずれるため、
+     欠番より後ろは number（画面の番号）と position（音声内の連番）がずれるため、
      ファイル名の範囲がどちらの番号か、音声の長さと照合してから切る。
      画面の番号の範囲に見える場合は、勝手に切り替えず止めて報告する
      （--range-by position を明示すれば画面の番号で切れる）
@@ -102,7 +102,7 @@ def load_tracks():
 
 
 def select_tracks(tracks, start, end, range_by):
-    """範囲で曲を選ぶ。range_by は "number"（元の曲番）か "position"（画面の番号）。"""
+    """範囲で曲を選ぶ。range_by は "number"（画面の番号）か "position"（音声内の連番）。"""
     playable = [t for t in tracks if not t.get("missing")]
     if start is None and end is None:
         return playable
@@ -141,13 +141,13 @@ def check_range_basis(all_tracks, selected, start, end, range_by, duration):
     diff_position = abs(duration - total_position)
     # 画面の番号の方が30秒以上よく合い、かつ十分近いときだけ「ずれ」と判定する
     if diff_position + 30 < diff_number and diff_position < 60:
-        fail(f"ファイル名の範囲 _{start}-{end} は、画面の番号（position）の範囲に見えます。"
-             f"音声の長さ{duration:.1f}秒に対し、元の曲番{start}〜{end}番の合計は{total_number}秒、"
-             f"画面の{start}〜{end}番（元の曲番{by_position[0]['number']}〜{by_position[-1]['number']}番）"
+        fail(f"ファイル名の範囲 _{start}-{end} は、音声内の連番（position）の範囲に見えます。"
+             f"音声の長さ{duration:.1f}秒に対し、画面の{start}〜{end}番の合計は{total_number}秒、"
+             f"音声内の{start}〜{end}曲目（画面の{by_position[0]['number']}〜{by_position[-1]['number']}番）"
              f"の合計は{total_position}秒です。"
              f"欠番があるため番号がずれています。"
-             f"画面の番号で切るなら --range-by position、"
-             f"元の曲番で切るなら --start {by_position[0]['number']} --end {by_position[-1]['number']} "
+             f"音声内の連番で切るなら --range-by position、"
+             f"画面の番号で切るなら --start {by_position[0]['number']} --end {by_position[-1]['number']} "
              "を明示してください")
 
 
@@ -258,7 +258,7 @@ def main():
     parser.add_argument("--end", type=int, default=None,
                         help="この曲番までで終わる")
     parser.add_argument("--range-by", choices=["number", "position"], default="number",
-                        help="範囲の基準。number=元の曲番（既定）、position=画面の番号（表示曲の連番）")
+                        help="範囲の基準。number=画面の番号（既定）、position=音声内の連番")
     args = parser.parse_args()
 
     input_path = find_input()
@@ -275,7 +275,7 @@ def main():
         print(f"欠番（音声に入っていない曲）: {missing_numbers}")
     tracks = select_tracks(all_tracks, args.start, args.end, args.range_by)
     if args.start is not None or args.end is not None:
-        basis = "画面の番号" if args.range_by == "position" else "元の曲番"
+        basis = "音声内の連番" if args.range_by == "position" else "画面の番号"
         print(f"分割範囲: {tracks[0]['number']}番〜{tracks[-1]['number']}番"
               f"（{len(tracks)}曲、範囲は{basis}基準）")
     album = data.get("album", "")
