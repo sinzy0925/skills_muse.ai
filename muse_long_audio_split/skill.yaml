@@ -1,0 +1,2 @@
+name: muse_long_audio_split
+description: 長いmp4/mp3音声を、曲リスト（tracks.json）の予測位置の前後で無音を探して曲ごとに分割し、曲名で保存してmp3タグを付ける。同梱のsplit_tracks.pyを実行する。

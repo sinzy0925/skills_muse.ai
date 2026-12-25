@@ -1,0 +1,2 @@
+name: muse_amazon_music_tracks_json
+description: Amazon Musicのアルバムページから曲番・曲名・アーティスト・時間・経過時間を読み取り、曲分割アプリ用のtracks.jsonを作って、指定された実行エリア（Driveフォルダ等）に置く。

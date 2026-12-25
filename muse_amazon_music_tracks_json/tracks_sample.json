@@ -1,0 +1,31 @@
+{
+  "album": "アルバム名",
+  "artist": "アルバムアーティスト名",
+  "tracks": [
+    {
+      "number": 1,
+      "position": 1,
+      "title": "1曲目の曲名",
+      "artist": "アーティスト名",
+      "duration_sec": 254,
+      "elapsed_sec": 0
+    },
+    {
+      "number": 2,
+      "position": null,
+      "missing": true,
+      "title": "",
+      "artist": "",
+      "duration_sec": 0,
+      "elapsed_sec": 254
+    },
+    {
+      "number": 3,
+      "position": 2,
+      "title": "3曲目の曲名（画面では2番）",
+      "artist": "アーティスト名",
+      "duration_sec": 294,
+      "elapsed_sec": 254
+    }
+  ]
+}
